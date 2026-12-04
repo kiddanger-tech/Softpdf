@@ -1,0 +1,4736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="monetag" content="c2932cc88513fbaeeca95271dd2094ba">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9038474948414314" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c1a17">
+<meta name="description" content="Busy Brains — study smarter with SHS resources, quizzes, flashcards, formulas and WASSCE-style practice.">
+<title>Busy Brains | Study Smarter</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>')</script>
+
+<style>
+:root{
+  --ink:#1c1a17;
+  --muted:#716b62;
+  --sand:#f3efe7;
+  --paper:#fff;
+  --card:#faf7f1;
+  --clay:#a8623f;
+  --clay-dark:#8f5133;
+  --clay-soft:#f1e2d8;
+  --green:#2f6b4f;
+  --border:#ded7cb;
+  --blue:#315f75;
+  --shadow:0 8px 24px rgba(28,26,23,.06);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--sand);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.5;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid #d49c7e;
+  outline-offset:2px;
+}
+.hidden{display:none!important}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--ink);
+  color:white;
+  border-bottom:1px solid #000;
+}
+.topbar-inner{
+  max-width:1150px;
+  margin:auto;
+  min-height:66px;
+  padding:0 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.logo{
+  display:flex;
+  gap:9px;
+  align-items:center;
+  color:white;
+  text-decoration:none;
+  font-size:20px;
+  font-weight:700;
+}
+.logo-icon{font-size:25px}
+.nav{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+}
+.nav button,.menu-btn{
+  border:0;
+  background:transparent;
+  color:#d7d0c7;
+  padding:10px 12px;
+  border-radius:7px;
+  font-size:13px;
+}
+.nav button:hover,.nav button.active{
+  color:white;
+  background:#37322c;
+}
+.count-pill{
+  display:inline-flex;
+  min-width:20px;
+  height:20px;
+  align-items:center;
+  justify-content:center;
+  background:var(--clay);
+  border-radius:20px;
+  color:white;
+  font-size:11px;
+  margin-left:4px;
+}
+.menu-btn{display:none;font-size:22px}
+.mobile-menu{
+  display:none;
+  background:white;
+  padding:8px 18px;
+  border-bottom:1px solid var(--border);
+}
+.mobile-menu.open{display:grid}
+.mobile-menu button{
+  padding:12px 0;
+  text-align:left;
+  border:0;
+  background:none;
+  color:var(--ink);
+}
+.wrap{
+  max-width:1150px;
+  margin:auto;
+  padding:30px 20px 60px;
+}
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:34px;
+  border-radius:16px;
+  background:var(--ink);
+  color:white;
+  box-shadow:var(--shadow);
+  margin-bottom:22px;
+}
+.hero:after{
+  content:"🧠";
+  position:absolute;
+  right:35px;
+  top:18px;
+  font-size:95px;
+  opacity:.12;
+  pointer-events:none;
+}
+.eyebrow{
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#e2b89f;
+  font-weight:700;
+}
+.hero h1{
+  font-size:clamp(28px,4vw,43px);
+  line-height:1.1;
+  margin:10px 0 12px;
+  max-width:620px;
+}
+.hero p{
+  color:#d6cfc5;
+  max-width:620px;
+  margin:0 0 20px;
+}
+.hero-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.btn{
+  border:1px solid transparent;
+  border-radius:7px;
+  padding:11px 15px;
+  font-weight:700;
+  font-size:13px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+}
+.btn-primary{background:var(--clay);color:white}
+.btn-primary:hover{background:var(--clay-dark)}
+.btn-light{background:white;color:var(--ink)}
+.btn-outline{
+  background:transparent;
+  border-color:var(--border);
+  color:var(--ink);
+}
+.btn-small{padding:7px 10px;font-size:12px}
+
+.quick-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:0 0 30px;
+}
+.quick-card{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  text-align:left;
+  padding:16px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:11px;
+  color:var(--ink);
+  text-decoration:none;
+  transition:transform .15s,border-color .15s;
+}
+.quick-card:hover{
+  transform:translateY(-2px);
+  border-color:#c4a28c;
+}
+.quick-icon{font-size:24px}
+.quick-card strong{display:block;font-size:14px}
+.quick-card small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:3px;
+}
+
+.section{margin:30px 0}
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+}
+.section-head h2{font-size:19px;margin:0}
+.section-head p{
+  margin:3px 0 0;
+  color:var(--muted);
+  font-size:12px;
+}
+.search-box{
+  position:relative;
+  margin:0 0 18px;
+  max-width:760px;
+}
+.search-box input{
+  width:100%;
+  height:48px;
+  padding:0 15px 0 44px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:white;
+}
+.search-box span{position:absolute;left:15px;top:12px}
+
+.filters{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:10px 0 15px;
+}
+.filter-btn,.chip{
+  padding:8px 13px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:white;
+  color:#555;
+  font-size:12px;
+  white-space:nowrap;
+}
+.filter-btn.active,.chip.active{
+  background:var(--clay);
+  border-color:var(--clay);
+  color:white;
+}
+.subject-row{
+  display:flex;
+  gap:7px;
+  overflow:auto;
+  padding:2px 0 8px;
+  margin-bottom:14px;
+}
+.subject-row .chip{flex-shrink:0}
+
+.resource-list{display:grid;grid-template-columns:1fr;gap:9px}
+.resource-card{
+  display:flex;
+  gap:13px;
+  align-items:center;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:13px 15px;
+  min-width:0;
+}
+.resource-card.downloaded{border-left:4px solid var(--green)}
+.pdf-icon{
+  width:40px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  background:#fff4f1;
+  border:1px solid #efd3ca;
+  border-radius:5px;
+  color:#b64031;
+  font-size:10px;
+  font-weight:800;
+}
+.resource-info{flex:1;min-width:0}
+.resource-title{
+  font-size:14px;
+  line-height:1.4;
+  margin:0 0 5px;
+  overflow-wrap:anywhere;
+}
+.resource-meta{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:11px;
+}
+.subject-text{color:var(--clay);font-weight:700}
+.resource-desc{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
+  overflow-wrap:anywhere;
+}
+.resource-actions{
+  display:flex;
+  gap:6px;
+  align-items:center;
+  flex-shrink:0;
+}
+.icon-btn{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:8px 9px;
+  color:var(--clay);
+  font-size:15px;
+}
+.empty{
+  padding:30px 16px;
+  text-align:center;
+  color:var(--muted);
+  background:#fffdf9;
+  border:1px dashed var(--border);
+  border-radius:9px;
+}
+.empty strong{
+  display:block;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.ad-container{
+  text-align:center;
+  overflow:hidden;
+  margin:18px auto;
+  max-width:100%;
+}
+.banner-ad{min-height:50px}
+.native-ad{min-height:70px}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.stat-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+}
+.stat-card span{font-size:12px;color:var(--muted)}
+.stat-card strong{
+  display:block;
+  font-size:25px;
+  margin-top:4px;
+}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;font-weight:700;color:#5e574f}
+.field input,.field select,.field textarea{
+  width:100%;
+  padding:10px 11px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:white;
+  color:var(--ink);
+}
+.task-list{display:grid;gap:8px;margin-top:14px}
+.task{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:10px;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.task input{margin-top:5px}
+.task.done .task-title{
+  text-decoration:line-through;
+  color:var(--muted);
+}
+.task-main{flex:1}
+.task-title{font-size:13px;font-weight:700}
+.task-sub{font-size:11px;color:var(--muted)}
+
+.flashcard{
+  min-height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--card);
+  font-size:21px;
+  font-weight:700;
+  cursor:pointer;
+}
+.flashcard small{
+  display:block;
+  font-size:11px;
+  font-weight:400;
+  color:var(--muted);
+  margin-top:10px;
+}
+.flash-controls{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.quiz-question{font-size:17px;font-weight:700;margin:0 0 14px}
+.option-list{display:grid;gap:8px}
+.option{
+  padding:11px 12px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:white;
+  text-align:left;
+}
+.option.selected{border-color:var(--clay);background:var(--clay-soft)}
+.option.correct{border-color:var(--green);background:#e7f3eb}
+.option.wrong{border-color:#b64031;background:#fbe9e6}
+.feedback{
+  margin-top:12px;
+  padding:12px;
+  border-radius:7px;
+  background:var(--sand);
+  font-size:13px;
+}
+.qb-top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.qb-speed{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-size:13px;color:var(--muted)}
+.qb-speed select{padding:6px 8px;border:1px solid var(--border);border-radius:7px;background:#fff}
+.qb-text{min-height:84px;font-size:19px;line-height:1.5}
+.qb-bar{height:8px;border-radius:99px;background:var(--sand);overflow:hidden;margin:0 0 14px}
+.qb-bar>div{height:100%;width:0;background:var(--clay);transition:width .1s linear}
+.qb-bar.answering>div{background:var(--green)}
+.qb-bar.warn>div{background:#b64031}
+.qb-buzz{width:100%;padding:16px;font-size:18px;font-weight:800;letter-spacing:.5px}
+.qb-buzz:disabled{opacity:.45}
+.qb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.qb-stats div{background:var(--sand);border-radius:8px;padding:10px;text-align:center;font-size:12px;color:var(--muted)}
+.qb-stats strong{display:block;font-size:20px;color:var(--ink)}
+.qb-power{color:var(--clay-dark);font-weight:800}
+.cm-wa{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#e7f3eb;border:1px solid #b9d9c4;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.cm-wa strong{display:block}
+.cm-wa span{font-size:13px;color:var(--muted)}
+.cm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.cm-tabs button{padding:9px 14px;border:1px solid var(--border);border-radius:99px;background:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.cm-tabs button.active{background:var(--clay);border-color:var(--clay);color:#fff}
+.cm-card{margin-bottom:10px}
+.cm-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.cm-chip{background:var(--clay-soft);color:var(--clay-dark);border-radius:99px;padding:2px 9px;font-size:11px;font-weight:800}
+.cm-body{margin:0 0 8px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm-ans{border-left:3px solid var(--border);margin:8px 0 0 4px;padding:2px 0 2px 12px}
+.cm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cm-field textarea{min-height:96px;resize:vertical}
+.cm-msg{font-size:13px;margin:8px 0 0;min-height:18px}
+.cm-msg.ok{color:var(--green)}
+.cm-msg.err{color:#b64031}
+.cm-hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+.prem-chip{background:#fff3cf;color:#7a5a00;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800}
+.prem-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff8e1;border:1px solid #f0dc9a;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:13px}
+.prem-bar.ok{background:#e7f3eb;border-color:#b9d9c4}
+.prem-modal{position:fixed;inset:0;background:rgba(28,26,23,.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}
+.prem-modal.hidden{display:none}
+.prem-box{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:92vh;overflow:auto}
+.prem-box h3{margin:0 0 6px;font-size:19px}
+.prem-progress{height:10px;border-radius:99px;background:var(--sand);overflow:hidden;margin:8px 0 4px}
+.prem-progress>div{height:100%;background:var(--green);width:0}
+.prem-or{text-align:center;color:var(--muted);font-size:12px;margin:12px 0}
+.prem-row{display:flex;gap:8px}
+.prem-row input{flex:1;min-width:0;padding:10px 11px;border:1px solid var(--border);border-radius:7px;text-transform:uppercase}
+.formula-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.formula{
+  padding:13px;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:8px;
+}
+.formula strong{display:block;font-size:13px}
+.formula code{
+  display:block;
+  margin:7px 0;
+  color:var(--clay);
+  font-size:14px;
+  white-space:normal;
+}
+.formula small{color:var(--muted);font-size:11px}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+.status{
+  margin:10px 0;
+  padding:11px 12px;
+  background:#f8e5e2;
+  border:1px solid #e8c5c0;
+  color:#9b3d32;
+  border-radius:7px;
+  font-size:12px;
+}
+.storage-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 15px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin-top:14px;
+}
+.footer{
+  padding:28px 20px;
+  background:white;
+  border-top:1px solid var(--border);
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+.footer strong{
+  display:block;
+  color:var(--clay);
+  font-size:15px;
+  margin-bottom:5px;
+}
+.download-screen{min-height:100vh}
+.download-main{max-width:540px;margin:auto;padding:25px 16px 50px}
+.download-card{
+  padding:22px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.download-card h2{font-size:20px;line-height:1.4;overflow-wrap:anywhere}
+.steps{display:flex;gap:7px;margin:18px 0}
+.step-dot{height:5px;flex:1;background:var(--border);border-radius:10px}
+.step-dot.active{background:var(--clay)}
+.download-message{
+  padding:13px;
+  background:var(--sand);
+  border-radius:7px;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:14px;
+}
+.download-status{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+.download-main .top-back{
+  border:0;
+  background:transparent;
+  padding:0;
+  margin-bottom:15px;
+  color:var(--ink);
+  font-weight:700;
+}
+.error{font-size:12px;color:#b64031;margin-top:10px;overflow-wrap:anywhere}
+
+@media(max-width:800px){
+  .nav{display:none}
+  .menu-btn{display:block}
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+  .formula-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:28px}
+  .hero:after{right:14px;font-size:70px}
+  .two-col{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .wrap{padding:20px 13px 45px}
+  .topbar-inner{padding:0 13px;min-height:58px}
+  .logo{font-size:18px}
+  .hero{padding:24px 20px}
+  .hero h1{font-size:29px;max-width:90%}
+  .hero p{font-size:13px}
+  .hero:after{right:7px;top:12px;font-size:58px}
+  .quick-grid{gap:8px}
+  .quick-card{padding:12px;gap:8px}
+  .quick-icon{font-size:20px}
+  .quick-card strong{font-size:12px}
+  .quick-card small{font-size:10px}
+  .section-head h2{font-size:17px}
+  .resource-card{align-items:flex-start;padding:11px;gap:9px}
+  .pdf-icon{width:34px;height:38px}
+  .resource-title{font-size:13px}
+  .resource-actions{flex-direction:column}
+  .resource-actions .btn{padding:7px 8px;font-size:11px}
+  .icon-btn{padding:6px 8px}
+  .stats-grid{gap:7px}
+  .stat-card{padding:12px}
+  .stat-card strong{font-size:20px}
+  .formula-grid{grid-template-columns:1fr}
+  .storage-bar{align-items:stretch;flex-direction:column}
+  .storage-bar .btn{width:100%}
+}
+
+/* LEARN */
+.learn-form{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.learn-form .search-box{flex:1;margin:0;max-width:none}
+.learn-submit{height:48px;padding:0 22px}
+.video-stage{margin-bottom:14px}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-caption{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px 2px;font-size:14px}
+.video-caption a{color:var(--clay);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.video-card{display:block;text-align:left;padding:0;background:white;border:1px solid var(--border);border-radius:9px;overflow:hidden;color:var(--ink)}
+.video-card:hover{border-color:#c4a28c}
+.video-card.active{border-color:var(--clay);box-shadow:0 0 0 2px var(--clay-soft)}
+.video-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--sand)}
+.video-card .vc-title{display:block;padding:8px 9px 2px;font-size:12px;font-weight:700;line-height:1.35;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.video-card .vc-channel{display:block;padding:0 9px 9px;font-size:11px;color:var(--muted)}
+.picture-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.picture-card{padding:0;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:white}
+.picture-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sand)}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(28,26,23,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+.lightbox-box{background:white;border-radius:12px;padding:14px;max-width:760px;width:100%;max-height:94vh;overflow:auto;text-align:center}
+.lightbox-box img{max-width:100%;max-height:62vh;object-fit:contain;margin:10px 0}
+.lightbox-close{float:right}
+.lightbox-box a{color:var(--clay)}
+@media(max-width:800px){
+  .video-grid,.picture-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+  .learn-form{flex-direction:column}
+  .learn-form .search-box{width:100%}
+  .learn-submit{width:100%;height:44px}
+  .video-caption{flex-direction:column;gap:4px}
+}
+
+.ges-check{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin:2px 0 14px}
+.ges-check input{width:16px;height:16px}
+.note a{color:var(--clay)}
+
+/* QUIZ HUB + LEADERBOARD */
+.quiz-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quiz-subject{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;padding:14px;background:white;border:1px solid var(--border);border-radius:11px;color:var(--ink)}
+.quiz-subject:hover{border-color:#c4a28c;transform:translateY(-2px)}
+.quiz-subject-icon{font-size:24px}
+.quiz-subject strong{font-size:14px}
+.quiz-subject small{font-size:11px;color:var(--muted)}
+.quiz-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.quiz-top strong{flex:1}
+.player-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;position:relative}
+.player-info{flex:1;min-width:200px}
+.join-form{display:flex;gap:8px;flex:1;min-width:220px}
+.join-form input{flex:1;min-width:0;padding:10px 11px;border:1px solid var(--border);border-radius:7px;background:white}
+.join-msg{flex-basis:100%;font-size:12px;color:#9b3d32;min-height:0}
+.join-msg:empty{display:none}
+.lb-head{display:flex;justify-content:space-between;margin-bottom:8px}
+.live-dot{color:var(--green)}
+.lb-list{display:grid;gap:6px}
+.lb-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:white}
+.lb-row.me{background:var(--clay-soft);border-color:#dcbfae}
+.lb-rank{width:30px;text-align:center;font-weight:700;font-size:15px}
+.lb-name{flex:1;min-width:0;display:flex;flex-direction:column}
+.lb-name strong{font-size:13px;overflow-wrap:anywhere}
+.lb-name small{font-size:11px;color:var(--muted)}
+.lb-points{font-weight:700;font-size:13px;color:var(--clay);white-space:nowrap}
+@media(max-width:800px){.quiz-picker{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.join-form{flex-direction:column}.player-bar{align-items:stretch}}
+
+/* IN-PAGE PDF READER */
+.reader{max-width:920px;margin:0 auto;padding:0 12px 50px}
+.reader-bar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 2px}
+.reader-bar strong{flex:1;min-width:160px;font-size:14px;overflow-wrap:anywhere}
+.reader-actions{display:flex;gap:6px;flex-wrap:wrap}
+.pdf-pages{display:grid;gap:10px;margin-top:8px}
+.pdf-page{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden;min-height:120px}
+.pdf-page canvas{display:block;width:100%;height:auto}
+.pdf-frame{width:100%;height:80vh;border:1px solid var(--border);border-radius:6px;background:#fff}
+
+</style>
+</head>
+
+<body>
+<div id="libraryScreen">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#" class="logo" aria-label="Busy Brains home">
+      <span class="logo-icon">🧠</span><span>Busy Brains</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-view="home">Home</button>
+      <button data-view="library">Library</button>
+      <button data-view="learn">Learn</button>
+      <button data-view="ges">GES</button>
+      <button data-view="practice">Practice</button>
+      <button data-view="leaderboard">🏆 Leaderboard</button>
+      <button data-view="community">Community</button>
+      <button data-view="planner">Planner</button>
+      <button data-view="saved">Saved <span id="savedCount" class="count-pill">0</span></button>
+      <button data-view="downloads">Downloads <span id="downloadCount" class="count-pill">0</span></button>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  </div>
+</header>
+
+<div id="mobileMenu" class="mobile-menu">
+  <button data-view="home">Home</button>
+  <button data-view="library">PDF Library</button>
+  <button data-view="learn">Learn a Topic (Videos &amp; Pictures)</button>
+  <button data-view="ges">Ghana GES Resources</button>
+  <button data-view="practice">Practice Quizzes & Flashcards</button>
+  <button data-view="leaderboard">🏆 Leaderboard</button>
+  <button data-view="community">Community (Ask, Share, Contact)</button>
+  <button data-view="planner">Study Planner</button>
+  <button data-view="saved">Saved Resources</button>
+  <button data-view="downloads">My Downloads</button>
+</div>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section id="view-home" class="page-view">
+    <div class="hero">
+      <div class="eyebrow">Your learning companion</div>
+      <h1>Study smarter with Busy Brains.</h1>
+      <p>Find SHS notes, revise with practice questions, save useful resources and organise your study time — all in one place.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-go="library">Explore PDF Library →</button>
+        <button class="btn btn-light" data-go="learn">🎬 Learn a topic</button>
+        <button class="btn btn-light" data-go="practice">Start Practising</button>
+        <a class="btn btn-light" href="https://whatsapp.com/channel/0029Vb8XuXX72WTmX2umXJ0j" target="_blank" rel="noopener noreferrer">📢 WhatsApp channel</a>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick-card" data-go="library"><span class="quick-icon">📚</span><span><strong>PDF Library</strong><small>Notes, past questions and papers</small></span></button>
+      <button class="quick-card" data-go="practice"><span class="quick-icon">✍️</span><span><strong>Practice Zone</strong><small>Quizzes and flashcards</small></span></button>
+      <button class="quick-card" data-go="planner"><span class="quick-icon">📅</span><span><strong>Study Planner</strong><small>Organise your revision</small></span></button>
+      <button class="quick-card" data-go="saved"><span class="quick-icon">⭐</span><span><strong>Saved Resources</strong><small>Keep important material handy</small></span></button>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div><h2>Your study snapshot</h2><p>Saved on this browser and device.</p></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Saved resources</span><strong id="homeSavedStat">0</strong></div>
+        <div class="stat-card"><span>Downloaded resources</span><strong id="homeDownloadStat">0</strong></div>
+        <div class="stat-card"><span>Study tasks completed</span><strong id="homeTaskStat">0</strong></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div><h2>Recently added</h2><p>Latest resources from the Busy Brains library.</p></div>
+        <button class="btn btn-outline btn-small" data-go="library">View library →</button>
+      </div>
+      <div id="homeRecent" class="resource-list">
+        <div class="empty"><strong>Loading resources…</strong>Connecting to the PDF library.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div><h2>WASSCE preparation</h2><p>Practise topics, test yourself and review your notes.</p></div>
+      </div>
+      <div class="panel">
+        <p style="margin-top:0">Build a steady revision habit: choose one topic, practise questions, then revisit the areas you find difficult.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-go="practice">Practise now</button>
+          <button class="btn btn-outline" data-go="planner">Plan revision</button>
+        </div>
+        <p class="note">Busy Brains practice quizzes are for learning and revision. WASSCE-style trial papers are practice materials and are not official WAEC examination papers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="view-library" class="page-view hidden">
+    <div class="section-head">
+      <div><h2>PDF Library</h2><p>Search and filter study resources by class, subject or resource type.</p></div>
+    </div>
+    <div class="search-box"><span>🔍</span><input id="searchInput" type="search" placeholder="Search PDFs, subjects or topics…" autocomplete="off"></div>
+    <div id="premiumBar" class="prem-bar hidden"></div>
+
+    <div class="ad-container banner-ad" data-ad="banner"></div>
+    <div class="ad-container native-ad" data-ad="native"></div>
+
+    <div class="section">
+      <div class="section-head"><h2>Class</h2></div>
+      <div class="filters" id="classFilters">
+        <button class="filter-btn active" data-class="all">All classes</button>
+        <button class="filter-btn" data-class="Form 1">Form 1</button>
+        <button class="filter-btn" data-class="Form 2">Form 2</button>
+        <button class="filter-btn" data-class="Form 3">Form 3</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2 id="libraryTitle">All Resources</h2>
+        <span id="libraryCount" class="note">0 resources</span>
+      </div>
+      <div id="subjectFilters" class="subject-row"></div>
+      <div id="libraryStatus" class="status hidden"></div>
+      <div id="libraryResults" class="resource-list">
+        <div class="empty"><strong>Loading resources…</strong>Please wait.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="view-learn" class="page-view hidden">
+    <div class="section-head">
+      <div><h2>Learn a Topic</h2><p>Search any topic to get videos, pictures and a quick explanation — all in this one page.</p></div>
+    </div>
+
+    <form id="learnForm" class="learn-form" role="search">
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="learnInput" type="search" placeholder="e.g. photosynthesis, quadratic equations, Ohm's law…" autocomplete="off" maxlength="80" required>
+      </div>
+      <button class="btn btn-primary learn-submit" type="submit">Search</button>
+    </form>
+
+    <div id="learnSuggest" class="subject-row" aria-label="Suggested topics"></div>
+
+    <div id="learnIntro" class="empty">
+      <strong>What do you want to learn today?</strong>
+      Type a topic above or tap a suggestion. You will get videos to watch, pictures and diagrams, and a short written explanation.
+    </div>
+
+    <div id="learnResults" class="hidden">
+      <div class="section">
+        <div class="section-head"><h2>🎬 Videos</h2></div>
+        <div id="videoStage" class="video-stage hidden">
+          <div class="video-frame">
+            <iframe id="videoFrame" title="Video player" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="video-caption">
+            <strong id="videoTitle"></strong>
+            <a id="videoLink" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+          </div>
+        </div>
+        <div id="videoStatus" class="status hidden"></div>
+        <div id="videoGrid" class="video-grid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2>📖 Quick explanation</h2></div>
+        <div id="learnSummary" class="panel"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2>🖼️ Pictures &amp; diagrams</h2></div>
+        <div id="pictureStatus" class="status hidden"></div>
+        <div id="pictureGrid" class="picture-grid"></div>
+        <p class="note">Pictures come from Wikimedia Commons. Tap a picture to see its credit and licence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GES RESOURCES -->
+  <section id="view-ges" class="page-view hidden">
+    <div class="section-head">
+      <div><h2>Ghana GES Resources</h2><p>Official Ministry of Education curriculum materials. Search a subject, press Download, and the file comes straight from the Ministry's website.</p></div>
+    </div>
+
+    <form id="gesForm" class="learn-form" role="search">
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="gesInput" type="search" placeholder="Search e.g. mathematics, biology, ICT…" autocomplete="off" maxlength="80">
+      </div>
+      <button class="btn btn-primary learn-submit" type="submit">Search</button>
+    </form>
+
+    <div id="gesSubjects" class="subject-row" aria-label="Subjects"></div>
+
+    <label class="ges-check"><input type="checkbox" id="gesHideTeacher" checked> Hide teacher manuals</label>
+
+    <div id="gesStatus" class="status hidden"></div>
+    <div id="gesResults" class="resource-list"></div>
+    <div class="flash-controls"><button id="gesMore" class="btn btn-outline hidden" type="button">Load more</button></div>
+
+    <p class="note">These files belong to the Ghana Ministry of Education and are downloaded directly from
+      <a href="https://curriculumresources.edu.gh/" target="_blank" rel="noopener">curriculumresources.edu.gh</a>.
+      Can't find something? Browse the official site:
+      <a href="https://curriculumresources.edu.gh/" target="_blank" rel="noopener">SHS / SHTS / STEM</a> ·
+      <a href="https://curriculumresources.edu.gh/jhs/" target="_blank" rel="noopener">JHS</a>.</p>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="view-practice" class="page-view hidden">
+    <div class="section-head">
+      <div><h2>Practice Zone</h2><p>Short sample quizzes and flashcards to help you revise. More question sets can be added later.</p></div>
+    </div>
+    <div class="section" id="quizSection">
+      <div class="section-head">
+        <div><h2>Subject Quizzes</h2><p>20 questions in each subject. Earn 10 points for every correct answer and climb the leaderboard.</p></div>
+      </div>
+      <div id="playerSlotQuiz"></div>
+      <div id="quizPicker" class="quiz-picker"></div>
+      <div id="quizPanel" class="panel hidden">
+        <div class="quiz-top">
+          <button id="quizBack" class="btn btn-outline btn-small" type="button">← All subjects</button>
+          <strong id="quizTitle"></strong>
+          <span id="quizScoreLine" class="note"></span>
+        </div>
+        <div id="quizArea">
+          <p id="quizProgress" class="note"></p>
+          <p id="quizQuestion" class="quiz-question"></p>
+          <div id="quizOptions" class="option-list"></div>
+          <div id="quizFeedback" class="feedback hidden"></div>
+          <div class="flash-controls">
+            <button id="quizNext" class="btn btn-primary" disabled>Next question</button>
+            <button id="quizRestart" class="btn btn-outline hidden">Try again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="qbSection">
+      <div class="section-head">
+        <div><h2>⚡ Quiz Bowl</h2><p>The question is read one word at a time. Buzz in as soon as you know it. Buzz early for 15 points, later for 10. A wrong early buzz costs 5.</p></div>
+      </div>
+      <div id="playerSlotQb"></div>
+      <div id="qbPicker" class="quiz-picker"></div>
+      <div id="qbPanel" class="panel hidden">
+        <div class="qb-top">
+          <button id="qbBack" class="btn btn-outline btn-small" type="button">← All subjects</button>
+          <strong id="qbTitle"></strong>
+          <span id="qbScoreLine" class="note"></span>
+        </div>
+        <p id="qbProgress" class="note"></p>
+        <p id="qbText" class="quiz-question qb-text"></p>
+        <div id="qbBar" class="qb-bar"><div id="qbBarFill"></div></div>
+        <button id="qbBuzz" class="btn btn-primary qb-buzz" type="button">⚡ BUZZ</button>
+        <div id="qbOptions" class="option-list hidden"></div>
+        <div id="qbFeedback" class="feedback hidden"></div>
+        <div id="qbStats" class="qb-stats hidden"></div>
+        <div class="flash-controls">
+          <button id="qbNext" class="btn btn-primary hidden" type="button">Next question</button>
+          <button id="qbAgain" class="btn btn-outline hidden" type="button">Play again</button>
+        </div>
+      </div>
+      <div class="qb-speed" id="qbSpeedRow">Reading speed:
+        <select id="qbSpeed"><option value="520">Slow</option><option value="340" selected>Normal</option><option value="210">Fast</option></select>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="eyebrow" style="color:var(--clay)">Flashcards</div>
+        <h3 style="margin:6px 0 14px">Quick revision cards</h3>
+        <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Tap to flip flashcard">What is the SI unit of force?<small>Tap to reveal answer</small></div>
+        <div class="flash-controls">
+          <button id="flashPrev" class="btn btn-outline">← Previous</button>
+          <button id="flashFlip" class="btn btn-primary">Reveal answer</button>
+          <button id="flashNext" class="btn btn-outline">Next →</button>
+        </div>
+        <p id="flashProgress" class="note" style="text-align:center;margin-top:10px"></p>
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow" style="color:var(--clay)">Live leaderboard</div>
+        <h3 style="margin:6px 0 14px">Top students</h3>
+        <div id="miniBoard" class="lb-list"></div>
+        <div class="flash-controls"><button class="btn btn-outline btn-small" data-go="leaderboard">Full leaderboard →</button></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div><h2>Formula & reference bank</h2><p>A few quick reminders. Check your class notes for the full topic and conditions.</p></div>
+      </div>
+      <div class="search-box"><span>🔍</span><input id="formulaSearch" type="search" placeholder="Find a formula or quantity…"></div>
+      <div id="formulaGrid" class="formula-grid"></div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section id="view-leaderboard" class="page-view hidden">
+    <div class="section-head">
+      <div><h2>🏆 Leaderboard</h2><p>Live rankings of Busy Brains students. Scores update as people answer quiz questions.</p></div>
+    </div>
+    <div id="playerSlotBoard"></div>
+    <div class="panel">
+      <div class="lb-head"><strong>Top 50 students</strong><span class="note live-dot">● Live</span></div>
+      <div id="lbList" class="lb-list"></div>
+    </div>
+    <p class="note">Only your username and scores are stored. Don't use your real full name. Points: 10 for every correct answer.
+      <button class="btn btn-primary btn-small" data-go="practice" style="margin-left:6px">Take a quiz</button></p>
+  </section>
+
+  <!-- PLANNER -->
+  <!-- COMMUNITY -->
+  <section id="view-community" class="page-view hidden">
+    <div class="section-head">
+      <div><h2>Community</h2><p>Ask questions, help each other, share a PDF or send a message to the Busy Brains team.</p></div>
+    </div>
+
+    <div class="cm-wa">
+      <div><strong>📢 Get every new PDF first</strong><span>Join our WhatsApp channel. We post each new resource there.</span></div>
+      <a class="btn btn-primary" href="https://whatsapp.com/channel/0029Vb8XuXX72WTmX2umXJ0j" target="_blank" rel="noopener noreferrer">Join on WhatsApp</a>
+    </div>
+
+    <div id="playerSlotCm"></div>
+
+    <div class="cm-tabs" role="tablist">
+      <button type="button" class="active" data-cm="qa">💬 Ask &amp; Answer</button>
+      <button type="button" data-cm="pdf">📤 Share a PDF</button>
+      <button type="button" data-cm="contact">✉️ Contact us</button>
+    </div>
+
+    <!-- Ask & Answer -->
+    <div id="cmPanel-qa">
+      <form id="qaForm" class="panel" autocomplete="off">
+        <h3 style="margin:0 0 10px">Ask a question</h3>
+        <div class="field"><label for="qaSubject">Subject</label><select id="qaSubject"></select></div>
+        <div class="field cm-field"><label for="qaBody">Your question</label><textarea id="qaBody" maxlength="600" placeholder="Type your question clearly (5 to 600 characters)"></textarea></div>
+        <button class="btn btn-primary" type="submit">Post question</button>
+        <p id="qaMsg" class="cm-msg" role="status"></p>
+        <p class="note">Questions and answers appear after they have been checked. Links, emails and phone numbers are not allowed. Never share personal details.</p>
+      </form>
+
+      <div class="section-head" style="margin-top:18px">
+        <div><h2 style="font-size:18px">Recent questions</h2></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="qaFilter" aria-label="Filter by subject"></select>
+          <button id="qaRefresh" class="btn btn-outline btn-small" type="button">Refresh</button>
+        </div>
+      </div>
+      <div id="qaList"></div>
+    </div>
+
+    <!-- Share a PDF -->
+    <div id="cmPanel-pdf" class="hidden">
+      <form id="pdfForm" class="panel" autocomplete="off">
+        <h3 style="margin:0 0 6px">Share a PDF with other students</h3>
+        <p class="note" style="margin:0 0 12px">Notes, past questions or summaries you made yourself. Every PDF is checked by the team before it appears in the library. Only share work you have the right to share.</p>
+        <div class="field"><label for="pdfTitle">Title</label><input id="pdfTitle" type="text" maxlength="80" placeholder="e.g. SHS 2 Integrated Science notes - Cells"></div>
+        <div class="field"><label for="pdfSubject">Subject</label><select id="pdfSubject"></select></div>
+        <div class="field"><label for="pdfFile">PDF file (maximum 10 MB)</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"></div>
+        <button class="btn btn-primary" type="submit">Upload for review</button>
+        <p id="pdfMsg" class="cm-msg" role="status"></p>
+        <p class="note">You can share up to 3 PDFs a day.</p>
+      </form>
+    </div>
+
+    <!-- Contact -->
+    <div id="cmPanel-contact" class="hidden">
+      <form id="contactForm" class="panel" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="cm-hp"><label>Do not fill this in <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <h3 style="margin:0 0 6px">Send us a message</h3>
+        <p class="note" style="margin:0 0 12px">Questions, problems, ideas or resources you would like to see. Add an email address only if you want a reply.</p>
+        <div class="field"><label for="ctName">Your name (optional)</label><input id="ctName" name="name" type="text" maxlength="60"></div>
+        <div class="field"><label for="ctEmail">Email for a reply (optional)</label><input id="ctEmail" name="email" type="email" maxlength="100"></div>
+        <div class="field cm-field"><label for="ctMessage">Message</label><textarea id="ctMessage" name="message" maxlength="1500" placeholder="Write your message here"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p id="ctMsg" class="cm-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-planner" class="page-view hidden">
+    <div class="section-head">
+      <div><h2>Study Planner</h2><p>Create a simple revision checklist. Your tasks stay in this browser.</p></div>
+    </div>
+    <div class="panel">
+      <form id="taskForm">
+        <div class="two-col">
+          <div class="field">
+            <label for="taskTitle">Study task</label>
+            <input id="taskTitle" required maxlength="120" placeholder="e.g. Revise quadratic equations">
+          </div>
+          <div class="field">
+            <label for="taskSubject">Subject</label>
+            <select id="taskSubject">
+              <option>Core Mathematics</option>
+              <option>English Language</option>
+              <option>Integrated Science</option>
+              <option>Social Studies</option>
+              <option>Physics</option>
+              <option>Chemistry</option>
+              <option>Biology</option>
+              <option>Elective Mathematics</option>
+              <option>ICT</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="taskDate">Study date</label>
+            <input id="taskDate" type="date">
+          </div>
+          <div class="field">
+            <label for="taskDuration">Planned duration</label>
+            <select id="taskDuration">
+              <option>20 minutes</option>
+              <option selected>30 minutes</option>
+              <option>45 minutes</option>
+              <option>1 hour</option>
+              <option>1 hour 30 minutes</option>
+              <option>2 hours</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">＋ Add study task</button>
+      </form>
+    </div>
+    <div class="section">
+      <div class="section-head">
+        <h2>My revision checklist</h2>
+        <button id="clearCompleted" class="btn btn-outline btn-small">Remove completed</button>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </div>
+  </section>
+
+  <!-- SAVED -->
+  <section id="view-saved" class="page-view hidden">
+    <div class="section-head">
+      <div><h2>Saved Resources</h2><p>Bookmarks are stored on this browser, separately from downloads.</p></div>
+    </div>
+    <div id="savedResults" class="resource-list"></div>
+    <div class="storage-bar">
+      <div><strong>Saved resources</strong><div class="note">Removing a bookmark does not delete the PDF.</div></div>
+      <button id="clearSaved" class="btn btn-outline btn-small">Clear bookmarks</button>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section id="view-downloads" class="page-view hidden">
+    <div class="section-head">
+      <div><h2>My Downloads</h2><p>PDFs you have opened on this browser. Tap Open to read them again.</p></div>
+    </div>
+    <div id="downloadsResults" class="resource-list"></div>
+    <div class="storage-bar">
+      <div><strong>Download history</strong><div id="storageText" class="note">0 resources</div></div>
+      <button id="clearDownloads" class="btn btn-outline btn-small">Clear history</button>
+    </div>
+    <p class="note">This is a local history, not cloud storage. Clearing it will not delete files already downloaded to your device.</p>
+  </section>
+</main>
+
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Picture viewer">
+  <div class="lightbox-box">
+    <button id="lightboxClose" class="btn btn-outline btn-small lightbox-close" type="button">✕ Close</button>
+    <img id="lightboxImg" alt="">
+    <p id="lightboxCaption" class="note"></p>
+    <a id="lightboxLink" href="#" target="_blank" rel="noopener" class="note">View original and licence ↗</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <strong>🧠 Busy Brains</strong>
+  <p>Study smarter. Practise consistently. Keep learning.</p>
+  <p>WASSCE-style trial papers are Busy Brains practice materials and are not official WAEC examination papers.</p>
+  <p>Download availability depends on the resource and storage permissions.</p>
+</footer>
+</div>
+
+<!-- DOWNLOAD FLOW -->
+<div id="downloadScreen" class="download-screen hidden">
+  <div class="download-main">
+    <button id="backButton" class="top-back">← Back to library</button>
+    <div class="ad-container banner-ad" data-ad="banner"></div>
+    <div class="download-card">
+      <div class="eyebrow" style="color:var(--clay)">Busy Brains PDF Library</div>
+      <h2 id="downloadTitle">Your PDF</h2>
+      <p id="downloadMeta" class="note"></p>
+      <div class="steps">
+        <div id="step1" class="step-dot active"></div>
+        <div id="step2" class="step-dot"></div>
+      </div>
+      <div id="downloadMessage" class="download-message">Continue to prepare your PDF.</div>
+      <button id="continueButton" class="btn btn-primary" style="width:100%">Continue</button>
+      <button id="downloadNowButton" class="btn btn-primary hidden" style="width:100%">Open PDF</button>
+      <p id="downloadStatus" class="download-status"></p>
+      <p id="downloadError" class="error"></p>
+    </div>
+  </div>
+
+  <div id="reader" class="reader hidden">
+    <div class="reader-bar">
+      <strong id="readerTitle"></strong>
+      <div class="reader-actions">
+        <button id="pdfSave" class="btn btn-primary btn-small hidden" type="button">⬇ Save to my device</button>
+        <button id="readerClose" class="btn btn-outline btn-small" type="button">✕ Close PDF</button>
+      </div>
+    </div>
+    <div id="readerStatus" class="note"></div>
+    <div id="pdfPages" class="pdf-pages"></div>
+  </div>
+</div>
+
+<div id="premModal" class="prem-modal hidden" role="dialog" aria-modal="true" aria-labelledby="premTitle">
+  <div class="prem-box">
+    <h3 id="premTitle">🔒 Premium PDFs</h3>
+    <div id="premBody"></div>
+    <div style="text-align:right;margin-top:14px"><button id="premClose" class="btn btn-outline btn-small" type="button">Close</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =========================================================
+     SUPABASE (backend)
+     ========================================================= */
+
+  const SUPABASE_URL = "https://lleqslgueprsfyazplwk.supabase.co";
+  const SUPABASE_ANON_KEY =
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxsZXFzbGd1ZXByc2Z5YXpwbHdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzNDAwODEsImV4cCI6MjEwNTkxNjA4MX0.MlTBZj6BcoUtN_dDf_8xMtUF9G4Lk5iTPhRKEnaxuCY";
+  const BUCKET = "pdfs";
+
+  /* YouTube Data API v3 key for the Learn tab.
+     Paste your key between the quotes. Restrict it to your website
+     (HTTP referrers) and to "YouTube Data API v3" in Google Cloud. */
+  const YOUTUBE_API_KEY = "AIzaSyBEEFgIZ_-WG_lsBE7-kJTLZB0M2YxdfW4";
+
+
+  let sb = null;
+  try {
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  } catch (e) {
+    console.error("Supabase failed to start:", e);
+  }
+
+  /* =========================================================
+     HELPERS
+     ========================================================= */
+
+  const $ = (id) => document.getElementById(id);
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  /* localStorage with in-memory fallback */
+  /* Premium PDFs (NSMQ, shortcuts...): unlocked by points or an access code, checked on the server */
+  let premium = { all: false, files: [], points: 0, needed: 500 };
+  let premPending = null;
+
+  const KEYS = {
+    downloads: "busybrains_downloads",
+    extDownloads: "busybrains_ges_downloads",
+    saved: "busybrains_saved",
+    tasks: "busybrains_tasks"
+  };
+  const memory = {};
+
+  function readList(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch (e) {
+      return Array.isArray(memory[key]) ? memory[key] : [];
+    }
+  }
+
+  function writeList(key, value) {
+    memory[key] = value;
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {}
+  }
+
+  function formatDate(value) {
+    if (!value) return "";
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric"
+    });
+  }
+
+  function safeFileName(name) {
+    return String(name).replace(/[^a-zA-Z0-9._-]/g, "_").replace(/_+/g, "_");
+  }
+
+  function isTrialPaper(file) {
+    const type = String(file.type || "").toLowerCase();
+    const title = String(file.title || "").toLowerCase();
+    return (
+      type.includes("trial") ||
+      title.includes("trial paper") ||
+      title.includes("wassce-style") ||
+      title.includes("wassce style")
+    );
+  }
+
+  /* Class (Form 1/2/3): uses a form / class / year column if the table has
+     one, otherwise looks inside title, description and subject. */
+  function getForm(file) {
+    const direct = file.form || file.class || file.year;
+
+    if (direct) {
+      const plain = String(direct).trim().match(/^([1-3])$/);
+      if (plain) return "Form " + plain[1];
+    }
+
+    const text = direct
+      ? String(direct)
+      : [file.title, file.meta, file.subject].filter(Boolean).join(" ");
+
+    const m = text.toLowerCase().match(/\b(?:form|year|shs|jhs)\s*([1-3])\b/);
+    return m ? "Form " + m[1] : null;
+  }
+
+  /* =========================================================
+     STATE
+     ========================================================= */
+
+  const TRIAL = "__trial__";
+  const VIEWS = ["home", "library", "learn", "ges", "practice", "leaderboard", "community", "planner", "saved", "downloads"];
+
+  let allFiles = [];
+  let filesLoaded = false;
+  let loadError = "";
+  let activeView = "home";
+  let activeClass = "all";
+  let activeSubject = "all";
+  let query = "";
+
+  let currentFile = null;
+  let continueStarted = false;
+  let returnView = "library";
+
+  /* =========================================================
+     SAVED + DOWNLOADED LISTS
+     ========================================================= */
+
+  const getSaved = () => readList(KEYS.saved).map(String);
+  const getDownloaded = () => readList(KEYS.downloads).map(String);
+  const isSaved = (id) => getSaved().includes(String(id));
+  const isDownloaded = (id) => getDownloaded().includes(String(id));
+
+  function toggleSaved(id) {
+    const key = String(id);
+    const list = getSaved();
+    const i = list.indexOf(key);
+    if (i === -1) list.unshift(key);
+    else list.splice(i, 1);
+    writeList(KEYS.saved, list);
+  }
+
+  function markDownloaded(id) {
+    const key = String(id);
+    const list = getDownloaded();
+    if (!list.includes(key)) {
+      list.unshift(key);
+      writeList(KEYS.downloads, list);
+    }
+  }
+
+  function filesFromIds(ids) {
+    return ids
+      .map((id) => allFiles.find((f) => String(f.id) === id))
+      .filter(Boolean);
+  }
+
+  const savedFiles = () => filesFromIds(getSaved());
+  const downloadedFiles = () => filesFromIds(getDownloaded());
+
+  /* =========================================================
+     RESOURCE CARDS
+     ========================================================= */
+
+  function createCard(file, mode) {
+    const id = String(file.id);
+    const card = el(
+      "article",
+      "resource-card" + (isDownloaded(id) ? " downloaded" : "")
+    );
+
+    card.appendChild(el("div", "pdf-icon", "PDF"));
+
+    const info = el("div", "resource-info");
+    info.appendChild(el("h3", "resource-title", file.title || "Untitled"));
+
+    const meta = el("div", "resource-meta");
+    if (file.premium) {
+      meta.appendChild(el("span", "prem-chip", isUnlocked(file) ? "⭐ Premium" : "🔒 Premium"));
+      meta.appendChild(el("span", "", "•"));
+    }
+    meta.appendChild(el("span", "subject-text", file.subject || "General"));
+    meta.appendChild(el("span", "", "•"));
+    meta.appendChild(el("span", "", file.type || "PDF"));
+
+    const dateText = formatDate(file.created_at);
+    if (dateText) {
+      meta.appendChild(el("span", "", "•"));
+      meta.appendChild(el("span", "", dateText));
+    }
+    info.appendChild(meta);
+
+    if (file.meta) info.appendChild(el("div", "resource-desc", file.meta));
+    if (file.premium && !isUnlocked(file)) {
+      info.appendChild(el("div", "note", "🔒 " + pointsFor(file) + " points to unlock" + (priceText(file) ? " · " + priceText(file) + " with an access code" : "")));
+    }
+    card.appendChild(info);
+
+    const actions = el("div", "resource-actions");
+
+    const save = el("button", "icon-btn", isSaved(id) ? "★" : "☆");
+    save.type = "button";
+    save.dataset.save = id;
+    save.title = isSaved(id) ? "Remove from saved" : "Save for later";
+    save.setAttribute("aria-label", save.title);
+    actions.appendChild(save);
+
+    const locked = !!file.premium && !isUnlocked(file);
+    const dl = el("button", "btn btn-primary btn-small", locked ? "🔒 Unlock" : mode === "open" ? "Open" : "Download");
+    dl.type = "button";
+    if (locked) dl.dataset.unlock = id;
+    else if (mode === "open") dl.dataset.open = id;
+    else dl.dataset.download = id;
+    actions.appendChild(dl);
+
+    card.appendChild(actions);
+    return card;
+  }
+
+  function fillList(container, files, emptyTitle, emptyText, mode) {
+    container.replaceChildren();
+
+    if (!files.length) {
+      const box = el("div", "empty");
+      box.appendChild(el("strong", "", emptyTitle));
+      box.appendChild(document.createTextNode(emptyText));
+      container.appendChild(box);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    files.forEach((f) => frag.appendChild(createCard(f, mode)));
+    container.appendChild(frag);
+  }
+
+  /* =========================================================
+     LOAD FILES FROM SUPABASE
+     ========================================================= */
+
+  async function loadFiles() {
+    if (!sb) {
+      loadError = "The backend library could not start. Check your internet connection and refresh.";
+      filesLoaded = true;
+      renderAll();
+      return;
+    }
+
+    const { data, error } = await sb
+      .from("files")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Supabase error:", error);
+      loadError =
+        "Could not connect to the Busy Brains PDF library: " + error.message;
+    } else {
+      allFiles = data || [];
+      loadError = "";
+    }
+
+    filesLoaded = true;
+    renderAll();
+  }
+
+  /* =========================================================
+     RENDER: HOME / LIBRARY / SAVED / DOWNLOADS
+     ========================================================= */
+
+  function updateCounts() {
+    const saved = savedFiles().length;
+    const dls = downloadedFiles().length + extDownloads().length;
+    const done = readList(KEYS.tasks).filter((t) => t.done).length;
+
+    $("savedCount").textContent = saved;
+    $("downloadCount").textContent = dls;
+    $("homeSavedStat").textContent = saved;
+    $("homeDownloadStat").textContent = dls;
+    $("homeTaskStat").textContent = done;
+    $("storageText").textContent = dls + (dls === 1 ? " resource" : " resources");
+  }
+
+  function renderHome() {
+    const box = $("homeRecent");
+
+    if (!filesLoaded) return;
+
+    if (loadError) {
+      box.replaceChildren();
+      const e = el("div", "empty");
+      e.appendChild(el("strong", "", "Could not load resources"));
+      e.appendChild(document.createTextNode("Please check your connection and refresh."));
+      const d = el("div", "", String(loadError));
+      d.style.cssText = "margin-top:8px;font-size:.8rem;opacity:.75;word-break:break-word";
+      e.appendChild(d);
+      box.appendChild(e);
+      return;
+    }
+
+    fillList(box, allFiles.slice(0, 5), "No resources yet", "New PDFs will appear here.");
+  }
+
+  function matchesQuery(file) {
+    if (!query) return true;
+    return [file.title, file.subject, file.type, file.meta]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase()
+      .includes(query);
+  }
+
+  function renderSubjectChips(base) {
+    const counts = {};
+    base.forEach((f) => {
+      const s = String(f.subject || "").trim();
+      if (s) counts[s] = (counts[s] || 0) + 1;
+    });
+
+    const subjects = Object.keys(counts).sort((a, b) => a.localeCompare(b));
+    const hasTrials = base.some(isTrialPaper);
+
+    if (
+      (activeSubject === TRIAL && !hasTrials) ||
+      (activeSubject !== "all" &&
+        activeSubject !== TRIAL &&
+        !subjects.includes(activeSubject))
+    ) {
+      activeSubject = "all";
+    }
+
+    const chips = [{ value: "all", label: "All (" + base.length + ")" }];
+    if (hasTrials) chips.push({ value: TRIAL, label: "Trial Papers" });
+    subjects.forEach((s) =>
+      chips.push({ value: s, label: s + " (" + counts[s] + ")" })
+    );
+
+    const row = $("subjectFilters");
+    row.replaceChildren();
+
+    chips.forEach((c) => {
+      const b = el("button", "chip" + (c.value === activeSubject ? " active" : ""), c.label);
+      b.type = "button";
+      b.dataset.subject = c.value;
+      row.appendChild(b);
+    });
+  }
+
+  function renderLibrary() {
+    const status = $("libraryStatus");
+    const results = $("libraryResults");
+
+    if (!filesLoaded) return;
+
+    if (loadError) {
+      status.textContent = loadError;
+      status.classList.remove("hidden");
+      results.replaceChildren();
+      $("libraryCount").textContent = "0 resources";
+      $("subjectFilters").replaceChildren();
+      return;
+    }
+
+    status.classList.add("hidden");
+
+    const base = allFiles.filter((f) => {
+      if (activeClass !== "all" && getForm(f) !== activeClass) return false;
+      return matchesQuery(f);
+    });
+
+    renderSubjectChips(base);
+
+    let visible = base;
+    if (activeSubject === TRIAL) visible = base.filter(isTrialPaper);
+    else if (activeSubject !== "all") {
+      visible = base.filter((f) => String(f.subject || "").trim() === activeSubject);
+    }
+
+    $("libraryTitle").textContent =
+      activeSubject === TRIAL
+        ? "WASSCE-Style Trial Papers"
+        : activeSubject === "all"
+        ? "All Resources"
+        : activeSubject;
+
+    $("libraryCount").textContent =
+      visible.length + (visible.length === 1 ? " resource" : " resources");
+
+    fillList(results, visible, "No PDFs found", "Try another class, subject or search.");
+  }
+
+  function renderSaved() {
+    fillList(
+      $("savedResults"),
+      savedFiles(),
+      "Nothing saved yet",
+      "Tap the ☆ on any resource to keep it here."
+    );
+  }
+
+  function renderDownloads() {
+    const box = $("downloadsResults");
+    const files = downloadedFiles();
+    const ext = extDownloads();
+
+    fillList(box, files, "No downloads yet", "PDFs you open will be saved here.", "open");
+
+    if (ext.length) {
+      if (!files.length) box.replaceChildren();
+      ext.forEach((x) => box.appendChild(createExtCard(x)));
+    }
+  }
+
+
+
+
+  /* ---------- Ads: loaded after the page, inside sandboxed frames ----------
+     The ad scripts used to sit inline in the page and could freeze the whole site
+     when the ad server was slow or blocked. Now each ad loads in its own frame,
+     only when it scrolls into view, so the site never waits for it. */
+  const AD_KEY_BANNER = "232ed7b82026d98d03cefffdaacb5d80";
+  const AD_KEY_NATIVE = "2aaa6d636939a9cc6825010316fd8ca6";
+  const AD_HOST = "https://ransomescapesmooth.com/";
+
+  function mountAd(box) {
+    if (box.dataset.mounted) return;
+    box.dataset.mounted = "1";
+    const isBanner = box.dataset.ad === "banner";
+    const doc = isBanner
+      ? '<body style="margin:0"><script>atOptions={"key":"' + AD_KEY_BANNER + '","format":"iframe","height":50,"width":320,"params":{}};<\/script><script src="' + AD_HOST + AD_KEY_BANNER + '/invoke.js"><\/script></body>'
+      : '<body style="margin:0"><script async data-cfasync="false" src="' + AD_HOST + AD_KEY_NATIVE + '/invoke.js"><\/script><div id="container-' + AD_KEY_NATIVE + '"></div></body>';
+    const f = document.createElement("iframe");
+    f.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation");
+    f.setAttribute("scrolling", "no");
+    f.setAttribute("title", "Advertisement");
+    f.loading = "lazy";
+    f.style.cssText = "border:0;max-width:100%;display:block;margin:0 auto;width:" + (isBanner ? "320px" : "100%") + ";height:" + (isBanner ? "50px" : "280px");
+    f.srcdoc = doc;
+    box.appendChild(f);
+  }
+
+  function startAds() {
+    const boxes = document.querySelectorAll("[data-ad]");
+    if (!("IntersectionObserver" in window)) { boxes.forEach(mountAd); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { mountAd(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: "200px" });
+    boxes.forEach((b) => io.observe(b));
+  }
+
+
+  /* =========================================================
+     QUIZ BOWL (solo) - read word by word, buzz in, answer
+     ========================================================= */
+  const QB_ROUND = 10;          /* questions per game */
+  const QB_ANSWER_SECS = 8;     /* time to answer after buzzing */
+  const QB_GRACE_SECS = 5;      /* time to still buzz after the last word */
+  const QB_PTS = { power: 15, normal: 10, negEarly: -5, wrongLate: 0 };
+  const QB_BEST_KEY = "busybrains_qb_best";
+
+  let qb = null; /* { key, items, i, score, power, right, wrong, missed, phase, words, shown, early, timer, left } */
+
+  function qbBest() {
+    try { return JSON.parse(localStorage.getItem(QB_BEST_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+
+  function renderQbPicker() {
+    const box = $("qbPicker");
+    if (!box) return;
+    const best = qbBest();
+    box.replaceChildren();
+    const keys = Object.keys(QUIZ_BANK).concat(["mixed"]);
+    keys.forEach((key) => {
+      const isMixed = key === "mixed";
+      const card = el("button", "quiz-subject");
+      card.type = "button";
+      card.dataset.qb = key;
+      card.appendChild(el("span", "quiz-subject-icon", isMixed ? "🎲" : QUIZ_BANK[key].icon));
+      card.appendChild(el("strong", "", isMixed ? "Mixed" : QUIZ_BANK[key].name));
+      card.appendChild(el("small", "", QB_ROUND + " questions" + (best[key] !== undefined ? " · Best " + best[key] + " pts" : "")));
+      box.appendChild(card);
+    });
+  }
+
+  function qbStop() {
+    if (qb && qb.timer) { clearInterval(qb.timer); qb.timer = null; }
+  }
+
+  function qbSetBar(pct, mode) {
+    const bar = $("qbBar");
+    bar.className = "qb-bar" + (mode ? " " + mode : "");
+    $("qbBarFill").style.width = Math.max(0, Math.min(100, pct)) + "%";
+  }
+
+  function qbScoreLine() {
+    if (!qb) return;
+    let t = "Score: " + qb.score;
+    if (player) t += " · Leaderboard: " + player.points;
+    $("qbScoreLine").textContent = t;
+  }
+
+  function qbHidden() {
+    const v = $("view-practice");
+    return !v || v.classList.contains("hidden") || document.hidden;
+  }
+
+  function qbStart(key) {
+    qbStop();
+    let pool = [];
+    if (key === "mixed") {
+      Object.keys(QUIZ_BANK).forEach((k) => QUIZ_BANK[k].items.forEach((row) => pool.push(row)));
+    } else if (QUIZ_BANK[key]) {
+      pool = QUIZ_BANK[key].items.slice();
+    } else return;
+
+    const items = shuffle(pool).slice(0, QB_ROUND).map((row) => ({
+      q: row[0],
+      answer: row[1],
+      options: shuffle(row.slice(1))
+    }));
+
+    qb = { key: key, items: items, i: 0, score: 0, power: 0, right: 0, wrong: 0, missed: 0,
+           phase: "idle", words: [], shown: 0, early: true, timer: null, left: 0 };
+
+    $("qbPicker").classList.add("hidden");
+    $("qbSpeedRow").classList.add("hidden");
+    $("qbPanel").classList.remove("hidden");
+    $("qbTitle").textContent = key === "mixed" ? "🎲 Mixed" : QUIZ_BANK[key].icon + " " + QUIZ_BANK[key].name;
+    $("qbStats").classList.add("hidden");
+    $("qbAgain").classList.add("hidden");
+    qbQuestion();
+    $("qbPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function qbQuestion() {
+    qbStop();
+    const item = qb.items[qb.i];
+    qb.words = item.q.split(/\s+/);
+    qb.shown = 0;
+    qb.early = true;
+    qb.phase = "reading";
+
+    $("qbProgress").textContent = "Question " + (qb.i + 1) + " of " + qb.items.length;
+    $("qbText").textContent = "";
+    $("qbOptions").classList.add("hidden");
+    $("qbOptions").replaceChildren();
+    $("qbFeedback").classList.add("hidden");
+    $("qbNext").classList.add("hidden");
+    $("qbBuzz").classList.remove("hidden");
+    $("qbBuzz").disabled = false;
+    qbSetBar(0, "");
+    qbScoreLine();
+
+    const speed = parseInt($("qbSpeed").value, 10) || 340;
+    qb.timer = setInterval(qbReadTick, speed);
+  }
+
+  function qbReadTick() {
+    if (!qb || qb.phase !== "reading" || qbHidden()) return;
+    if (qb.shown < qb.words.length) {
+      qb.shown++;
+      $("qbText").textContent = qb.words.slice(0, qb.shown).join(" ");
+      qb.early = qb.shown <= Math.ceil(qb.words.length / 2);
+      qbSetBar((qb.shown / qb.words.length) * 100, "");
+      if (qb.shown === qb.words.length) {
+        /* whole question is out - a short window to buzz remains */
+        qbStop();
+        qb.left = QB_GRACE_SECS * 10;
+        qb.timer = setInterval(qbGraceTick, 100);
+      }
+    }
+  }
+
+  function qbGraceTick() {
+    if (!qb || qb.phase !== "reading" || qbHidden()) return;
+    qb.left--;
+    qbSetBar((qb.left / (QB_GRACE_SECS * 10)) * 100, "warn");
+    if (qb.left <= 0) {
+      qbStop();
+      qb.phase = "result";
+      qb.missed++;
+      qbShowResult(null, "Time's up - nobody buzzed. The answer was: " + qb.items[qb.i].answer, 0, false);
+    }
+  }
+
+  function qbBuzz() {
+    if (!qb || qb.phase !== "reading" || qbHidden()) return;
+    qbStop();
+    qb.phase = "answering";
+    qb.left = QB_ANSWER_SECS * 10;
+    $("qbBuzz").disabled = true;
+
+    const item = qb.items[qb.i];
+    const list = $("qbOptions");
+    list.replaceChildren();
+    item.options.forEach((text) => {
+      const b = el("button", "option", text);
+      b.type = "button";
+      list.appendChild(b);
+    });
+    list.classList.remove("hidden");
+    qbSetBar(100, "answering");
+    qb.timer = setInterval(qbAnswerTick, 100);
+  }
+
+  function qbAnswerTick() {
+    if (!qb || qb.phase !== "answering" || qbHidden()) return;
+    qb.left--;
+    qbSetBar((qb.left / (QB_ANSWER_SECS * 10)) * 100, qb.left < 30 ? "warn" : "answering");
+    if (qb.left <= 0) qbAnswer(null);
+  }
+
+  function qbAnswer(chosen) {
+    if (!qb || qb.phase !== "answering") return;
+    qbStop();
+    qb.phase = "result";
+
+    const item = qb.items[qb.i];
+    const right = chosen !== null && chosen === item.answer;
+    let pts;
+    let msg;
+    if (right) {
+      pts = qb.early ? QB_PTS.power : QB_PTS.normal;
+      qb.right++;
+      if (qb.early) qb.power++;
+      msg = (qb.early ? "Power! " : "Correct! ") + "+" + pts + " points.";
+    } else {
+      pts = qb.early ? QB_PTS.negEarly : QB_PTS.wrongLate;
+      qb.wrong++;
+      msg = (chosen === null ? "Time's up. " : "Not quite. ") + "The answer was: " + item.answer + "." + (pts < 0 ? " " + pts + " points." : "");
+    }
+    qbShowResult(chosen, msg, pts, true);
+  }
+
+  function qbShowResult(chosen, msg, pts, buzzed) {
+    const item = qb.items[qb.i];
+    qb.score += pts;
+    $("qbText").textContent = item.q;
+    qbSetBar(0, "");
+
+    if (buzzed) {
+      const list = $("qbOptions");
+      list.querySelectorAll(".option").forEach((o) => {
+        if (o.textContent === item.answer) o.classList.add("correct");
+        else if (chosen !== null && o.textContent === chosen) o.classList.add("wrong");
+        o.disabled = true;
+      });
+    }
+
+    $("qbBuzz").classList.add("hidden");
+    const fb = $("qbFeedback");
+    fb.textContent = msg;
+    fb.classList.remove("hidden");
+    const last = qb.i === qb.items.length - 1;
+    $("qbNext").textContent = last ? "See my results" : "Next question";
+    $("qbNext").classList.remove("hidden");
+
+    if (buzzed) qbRecord(pts);
+    qbScoreLine();
+  }
+
+  /* send the points to the leaderboard (needs busy-brains-quizbowl.sql in Supabase) */
+  function qbRecord(pts) {
+    if (!player || !sb) return;
+    player.points = Math.max(0, player.points + pts);
+    queueRpc("record_buzz", { p_username: player.name, p_token: player.token, p_points: pts }).then(applyStats);
+  }
+
+  function qbNextQuestion() {
+    if (!qb || qb.phase !== "result") return;
+    if (qb.i < qb.items.length - 1) {
+      qb.i++;
+      qbQuestion();
+      return;
+    }
+    qbEnd();
+  }
+
+  function qbEnd() {
+    qbStop();
+    qb.phase = "done";
+    const best = qbBest();
+    const isBest = !(best[qb.key] >= qb.score);
+    if (isBest) {
+      best[qb.key] = qb.score;
+      try { localStorage.setItem(QB_BEST_KEY, JSON.stringify(best)); } catch (e) {}
+    }
+    $("qbProgress").textContent = "Game complete";
+    $("qbText").textContent = "You scored " + qb.score + " points.";
+    $("qbOptions").classList.add("hidden");
+    $("qbNext").classList.add("hidden");
+    $("qbBuzz").classList.add("hidden");
+    qbSetBar(0, "");
+
+    const fb = $("qbFeedback");
+    fb.textContent = isBest && qb.score > 0 ? "New personal best! 🎉" : qb.score >= 100 ? "Excellent buzzing!" : "Keep practising - buzz earlier for more points.";
+    fb.classList.remove("hidden");
+
+    const stats = $("qbStats");
+    stats.replaceChildren();
+    [["Correct", qb.right], ["Power buzzes", qb.power], ["Wrong", qb.wrong]].forEach((pair) => {
+      const d = el("div", "", pair[0]);
+      d.insertBefore(el("strong", "", String(pair[1])), d.firstChild);
+      stats.appendChild(d);
+    });
+    stats.classList.remove("hidden");
+    $("qbAgain").classList.remove("hidden");
+
+    finishQuizOnBoard();
+    renderQbPicker();
+    qbScoreLine();
+  }
+
+  function qbLeave() {
+    qbStop();
+    qb = null;
+    $("qbPanel").classList.add("hidden");
+    $("qbPicker").classList.remove("hidden");
+    $("qbSpeedRow").classList.remove("hidden");
+    renderQbPicker();
+  }
+
+  $("qbPicker").addEventListener("click", (e) => {
+    const card = e.target.closest("[data-qb]");
+    if (card) qbStart(card.dataset.qb);
+  });
+  $("qbBuzz").addEventListener("click", qbBuzz);
+  $("qbOptions").addEventListener("click", (e) => {
+    const btn = e.target.closest(".option");
+    if (btn && qb && qb.phase === "answering") qbAnswer(btn.textContent);
+  });
+  $("qbNext").addEventListener("click", qbNextQuestion);
+  $("qbAgain").addEventListener("click", () => { if (qb) qbStart(qb.key); });
+  $("qbBack").addEventListener("click", qbLeave);
+
+  /* keyboard: space = buzz, Enter = next question, 1-4 = answer */
+  document.addEventListener("keydown", (e) => {
+    if (!qb || qbHidden() || $("qbPanel").classList.contains("hidden")) return;
+    const t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+    if (e.code === "Space" && qb.phase === "reading") { e.preventDefault(); qbBuzz(); }
+    else if (e.key === "Enter" && qb.phase === "result") { e.preventDefault(); qbNextQuestion(); }
+    else if (qb.phase === "answering" && /^[1-4]$/.test(e.key)) {
+      const opts = $("qbOptions").querySelectorAll(".option");
+      const o = opts[parseInt(e.key, 10) - 1];
+      if (o) qbAnswer(o.textContent);
+    }
+  });
+
+
+  /* =========================================================
+     COMMUNITY: Ask & Answer, Share a PDF, Contact us
+     (needs busy-brains-community.sql in Supabase; contact uses Netlify Forms)
+     ========================================================= */
+  const CM_SUBJECTS = ["General", "Core Mathematics", "English Language", "Integrated Science", "Social Studies",
+    "Physics", "Chemistry", "Biology", "ICT", "Elective Mathematics", "Other"];
+  const CM_MAX_PDF = 10 * 1024 * 1024;
+  let cmReady = false;
+
+  function cmInit() {
+    if (cmReady) return;
+    cmReady = true;
+    ["qaSubject", "pdfSubject", "qaFilter"].forEach((id) => {
+      const sel = $(id);
+      if (id === "qaFilter") {
+        const all = el("option", "", "All subjects");
+        all.value = "all";
+        sel.appendChild(all);
+      }
+      CM_SUBJECTS.forEach((name) => {
+        const o = el("option", "", name);
+        o.value = name;
+        sel.appendChild(o);
+      });
+    });
+  }
+
+  function cmTab(name) {
+    ["qa", "pdf", "contact"].forEach((k) => $("cmPanel-" + k).classList.toggle("hidden", k !== name));
+    document.querySelectorAll(".cm-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.cm === name));
+  }
+
+  document.querySelectorAll(".cm-tabs button").forEach((b) => b.addEventListener("click", () => cmTab(b.dataset.cm)));
+
+  function cmSay(id, text, kind) {
+    const m = $(id);
+    m.textContent = text || "";
+    m.className = "cm-msg" + (kind ? " " + kind : "");
+  }
+
+  function cmError(err) {
+    const m = err && err.message ? err.message : "";
+    if (m.includes("invalid_player")) return "Your leaderboard login is not valid any more. Please join again above.";
+    if (m.includes("invalid_body")) return "Please write between 5 and 600 characters.";
+    if (m.includes("no_links")) return "For safety, links, email addresses and phone numbers are not allowed.";
+    if (m.includes("too_fast")) return "Please wait a few seconds before posting again.";
+    if (m.includes("slow_down")) return "You have posted a lot. Please try again later.";
+    if (m.includes("invalid_parent")) return "That question is not open for answers.";
+    if (m.includes("limit_reached")) return "You can share up to 3 PDFs a day. Please try again tomorrow.";
+    if (m.includes("file_missing")) return "The upload did not finish. Please try again.";
+    if (m.includes("invalid_title")) return "Please give the PDF a title of 3 to 80 characters.";
+    if (/bucket not found/i.test(m)) return "PDF sharing has not been set up yet.";
+    if (/exceeded the maximum|too large|413/i.test(m)) return "That file is too big. The maximum is 10 MB.";
+    if (/mime|not supported|invalid.*type/i.test(m)) return "Only PDF files can be shared.";
+    if (/row-level security|policy|unauthorized|403/i.test(m)) return "Uploads are not allowed right now. Please try again later.";
+    if (/does not exist|schema cache|42P01|PGRST|42883/i.test(m) || (err && err.code === "42883"))
+      return "This part has not been set up yet.";
+    return "Something went wrong. Please try again.";
+  }
+
+  function cmNeedPlayer(msgId) {
+    if (player && sb) return true;
+    cmSay(msgId, sb ? "Please join with a username above first. No email or password needed." : "The backend could not start. Please refresh the page.", "err");
+    return false;
+  }
+
+  function cmDate(v) {
+    try { return new Date(v).toLocaleDateString(undefined, { day: "numeric", month: "short" }); } catch (e) { return ""; }
+  }
+
+  function cmEmpty(title, text) {
+    const d = el("div", "empty");
+    d.appendChild(el("strong", "", title));
+    d.appendChild(document.createTextNode(text));
+    return d;
+  }
+
+  /* ---- Ask & Answer ---- */
+
+  const QA_COLS = "id,parent_id,display_name,subject,body,created_at";
+
+  async function loadQa() {
+    const box = $("qaList");
+    if (!sb) { box.replaceChildren(cmEmpty("Could not load questions", "The backend could not start. Please refresh.")); return; }
+    box.replaceChildren(el("p", "note", "Loading questions…"));
+
+    const f = $("qaFilter").value || "all";
+    let q = sb.from("qa_posts").select(QA_COLS).is("parent_id", null).order("created_at", { ascending: false }).limit(30);
+    if (f !== "all") q = q.eq("subject", f);
+    const res = await q;
+    if (res.error) { box.replaceChildren(cmEmpty("Could not load questions", cmError(res.error))); return; }
+
+    const qs = res.data || [];
+    if (!qs.length) {
+      box.replaceChildren(cmEmpty("No questions yet", "Be the first to ask. Questions appear once they have been checked."));
+      return;
+    }
+
+    let answers = [];
+    const ar = await sb.from("qa_posts").select(QA_COLS).in("parent_id", qs.map((x) => x.id)).order("created_at", { ascending: true });
+    if (!ar.error) answers = ar.data || [];
+
+    box.replaceChildren();
+    qs.forEach((post) => box.appendChild(qaCard(post, answers.filter((a) => a.parent_id === post.id))));
+  }
+
+  function qaCard(post, answers) {
+    const card = el("div", "panel cm-card");
+    card.dataset.post = post.id;
+
+    const head = el("div", "cm-head");
+    if (post.subject) head.appendChild(el("span", "cm-chip", post.subject));
+    head.appendChild(el("span", "note", post.display_name + " · " + cmDate(post.created_at)));
+    card.appendChild(head);
+    card.appendChild(el("p", "cm-body", post.body));
+
+    answers.forEach((a) => {
+      const row = el("div", "cm-ans");
+      row.appendChild(el("div", "note", a.display_name + " · " + cmDate(a.created_at)));
+      row.appendChild(el("p", "cm-body", a.body));
+      const rep = el("button", "btn btn-outline btn-small", "Report");
+      rep.type = "button";
+      rep.dataset.report = a.id;
+      row.appendChild(rep);
+      card.appendChild(row);
+    });
+
+    const actions = el("div", "cm-actions");
+    const ans = el("button", "btn btn-outline btn-small", "Answer");
+    ans.type = "button";
+    ans.dataset.answer = post.id;
+    const rep = el("button", "btn btn-outline btn-small", "Report");
+    rep.type = "button";
+    rep.dataset.report = post.id;
+    actions.appendChild(ans);
+    actions.appendChild(rep);
+    card.appendChild(actions);
+    return card;
+  }
+
+  $("qaList").addEventListener("click", async (e) => {
+    const ansBtn = e.target.closest("[data-answer]");
+    const repBtn = e.target.closest("[data-report]");
+
+    if (ansBtn) {
+      const card = ansBtn.closest(".cm-card");
+      const old = card.querySelector(".cm-answer-form");
+      if (old) { old.remove(); return; }
+
+      const form = el("form", "cm-answer-form");
+      form.dataset.parent = ansBtn.dataset.answer;
+      const ta = el("textarea");
+      ta.maxLength = 600;
+      ta.placeholder = "Write your answer (5 to 600 characters)";
+      ta.style.cssText = "width:100%;min-height:80px;padding:10px;border:1px solid var(--border);border-radius:7px;margin-top:8px";
+      const send = el("button", "btn btn-primary btn-small", "Send answer");
+      send.type = "submit";
+      send.style.marginTop = "8px";
+      const msg = el("p", "cm-msg");
+      form.appendChild(ta);
+      form.appendChild(send);
+      form.appendChild(msg);
+      card.appendChild(form);
+      ta.focus();
+      return;
+    }
+
+    if (repBtn) {
+      if (!player || !sb) { alert("Please join with a username first (above) to report a post."); return; }
+      if (!confirm("Report this post to the team?")) return;
+      repBtn.disabled = true;
+      const { error } = await sb.rpc("report_post", { p_username: player.name, p_token: player.token, p_post: repBtn.dataset.report });
+      repBtn.textContent = error ? "Report" : "Reported";
+      if (error) { repBtn.disabled = false; alert(cmError(error)); }
+    }
+  });
+
+  $("qaList").addEventListener("submit", async (e) => {
+    const form = e.target.closest(".cm-answer-form");
+    if (!form) return;
+    e.preventDefault();
+    const msg = form.querySelector(".cm-msg");
+    if (!player || !sb) { msg.textContent = "Please join with a username above first."; msg.className = "cm-msg err"; return; }
+    const btn = form.querySelector("button");
+    btn.disabled = true;
+    const { error } = await sb.rpc("post_qa", {
+      p_username: player.name, p_token: player.token,
+      p_body: form.querySelector("textarea").value, p_subject: null, p_parent: form.dataset.parent
+    });
+    if (error) { msg.textContent = cmError(error); msg.className = "cm-msg err"; btn.disabled = false; return; }
+    form.replaceChildren(el("p", "cm-msg ok", "Thanks! Your answer will appear after it has been checked."));
+  });
+
+  $("qaForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    cmSay("qaMsg", "");
+    if (!cmNeedPlayer("qaMsg")) return;
+    const btn = e.target.querySelector("button[type=submit]");
+    btn.disabled = true;
+    const { error } = await sb.rpc("post_qa", {
+      p_username: player.name, p_token: player.token,
+      p_body: $("qaBody").value, p_subject: $("qaSubject").value, p_parent: null
+    });
+    btn.disabled = false;
+    if (error) { cmSay("qaMsg", cmError(error), "err"); return; }
+    $("qaBody").value = "";
+    cmSay("qaMsg", "Thanks! Your question will appear after it has been checked.", "ok");
+  });
+
+  $("qaRefresh").addEventListener("click", loadQa);
+  $("qaFilter").addEventListener("change", loadQa);
+
+  /* ---- Share a PDF ---- */
+
+  function cmRandomId() {
+    const a = new Uint8Array(16);
+    crypto.getRandomValues(a);
+    return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  $("pdfForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    cmSay("pdfMsg", "");
+    if (!cmNeedPlayer("pdfMsg")) return;
+
+    const title = $("pdfTitle").value.trim();
+    const file = $("pdfFile").files[0];
+    if (title.length < 3 || title.length > 80) return cmSay("pdfMsg", "Please give the PDF a title of 3 to 80 characters.", "err");
+    if (!file) return cmSay("pdfMsg", "Please choose a PDF file.", "err");
+    if (file.size > CM_MAX_PDF) return cmSay("pdfMsg", "That file is too big. The maximum is 10 MB.", "err");
+    if (file.size < 200) return cmSay("pdfMsg", "That file looks empty.", "err");
+
+    let magic = "";
+    try { magic = await file.slice(0, 5).text(); } catch (err) {}
+    if (magic !== "%PDF-") return cmSay("pdfMsg", "Only real PDF files can be shared.", "err");
+
+    const btn = e.target.querySelector("button[type=submit]");
+    btn.disabled = true;
+    cmSay("pdfMsg", "Uploading… please wait.");
+
+    const path = "pending/" + cmRandomId() + ".pdf";
+    try {
+      const up = await sb.storage.from("submissions").upload(path, file, { contentType: "application/pdf", upsert: false });
+      if (up.error) throw up.error;
+
+      const { error } = await sb.rpc("submit_pdf", {
+        p_username: player.name, p_token: player.token,
+        p_title: title, p_subject: $("pdfSubject").value, p_path: path
+      });
+      if (error) throw error;
+
+      $("pdfForm").reset();
+      cmSay("pdfMsg", "Thank you! Your PDF was received and will be checked before it appears in the library.", "ok");
+    } catch (err) {
+      cmSay("pdfMsg", cmError(err), "err");
+    }
+    btn.disabled = false;
+  });
+
+  /* ---- Contact (Netlify Forms sends it to the owner's email) ---- */
+
+  $("contactForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    cmSay("ctMsg", "");
+
+    if ($("ctMessage").value.trim().length < 5) return cmSay("ctMsg", "Please write your message (at least 5 characters).", "err");
+
+    let last = 0;
+    try { last = parseInt(localStorage.getItem("bb_contact_last") || "0", 10) || 0; } catch (err) {}
+    if (Date.now() - last < 60000) return cmSay("ctMsg", "Please wait a minute before sending another message.", "err");
+
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true;
+    cmSay("ctMsg", "Sending…");
+    try {
+      const r = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+      if (!r.ok) throw new Error("http " + r.status);
+      try { localStorage.setItem("bb_contact_last", String(Date.now())); } catch (err) {}
+      form.reset();
+      cmSay("ctMsg", "Message sent. Thank you!", "ok");
+    } catch (err) {
+      cmSay("ctMsg", "Could not send your message. Please try again later.", "err");
+    }
+    btn.disabled = false;
+  });
+
+
+  /* =========================================================
+     PREMIUM: unlock each PDF with points, or everything with an access code
+     (needs busy-brains-premium.sql and the premium-url Edge Function in Supabase)
+     ========================================================= */
+
+  function isUnlocked(file) {
+    return !file.premium || premium.all || premium.files.indexOf(String(file.id)) !== -1;
+  }
+
+  function pointsFor(file) {
+    const n = file.points_required;
+    return n !== null && n !== undefined && !isNaN(Number(n)) ? Number(n) : premium.needed;
+  }
+
+  function priceText(file) {
+    const n = file.price;
+    if (n === null || n === undefined || n === "" || isNaN(Number(n)) || Number(n) <= 0) return "";
+    return "GH₵ " + Number(n).toFixed(2);
+  }
+
+  async function loadPremium() {
+    if (!player || !sb) {
+      premium = { all: false, files: [], points: 0, needed: premium.needed };
+      renderAll();
+      return;
+    }
+    try {
+      const { data, error } = await sb.rpc("premium_status", { p_username: player.name, p_token: player.token });
+      if (!error && data) {
+        premium = {
+          all: !!data.all_access,
+          files: (data.file_ids || []).map(String),
+          points: data.points || 0,
+          needed: data.default_points || 500
+        };
+      }
+    } catch (e) {}
+    renderAll();
+  }
+
+  function renderPremiumBar() {
+    const bar = $("premiumBar");
+    if (!bar) return;
+    const list = allFiles.filter((f) => f.premium);
+    if (!list.length) { bar.classList.add("hidden"); return; }
+
+    const open = list.filter(isUnlocked).length;
+    bar.classList.remove("hidden");
+    bar.classList.toggle("ok", open === list.length);
+    bar.replaceChildren();
+
+    if (open === list.length) {
+      bar.appendChild(el("span", "", "⭐ All " + list.length + " Premium PDFs are unlocked for you."));
+      return;
+    }
+    bar.appendChild(
+      el("span", "", "🔒 " + list.length + " Premium PDF" + (list.length === 1 ? "" : "s") + " (NSMQ, shortcuts and more). " +
+        (open ? open + " unlocked. " : "") + "Each one shows the points it needs. An access code unlocks them all.")
+    );
+    const b = el("button", "btn btn-primary btn-small", "Use an access code");
+    b.type = "button";
+    b.addEventListener("click", () => openPremium(null));
+    bar.appendChild(b);
+  }
+
+  function premSay(text, kind) {
+    const m = $("premMsg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = "cm-msg" + (kind ? " " + kind : "");
+  }
+
+  function renderPremModal() {
+    const body = $("premBody");
+    body.replaceChildren();
+    const file = premPending ? allFiles.find((f) => String(f.id) === String(premPending)) : null;
+
+    if (file) {
+      body.appendChild(el("strong", "", file.title || "Premium PDF"));
+      const sub = [file.subject, file.type, priceText(file)].filter(Boolean).join(" · ");
+      if (sub) body.appendChild(el("div", "note", sub));
+    }
+
+    body.appendChild(el("p", "note", "Premium PDFs are kept for students who take part. Earn points on the quizzes, or use an access code from the Busy Brains team."));
+
+    if (!player) {
+      body.appendChild(el("p", "", "First join the leaderboard with a username. It takes a few seconds and needs no email or password."));
+      const go = el("button", "btn btn-primary", "Join the leaderboard");
+      go.type = "button";
+      go.addEventListener("click", () => { closePremium(); showView("leaderboard"); });
+      body.appendChild(go);
+      return;
+    }
+
+    if (file) {
+      const need = pointsFor(file);
+      const have = Math.max(premium.points, player.points || 0);
+      const pct = Math.min(100, Math.round((have / Math.max(need, 1)) * 100));
+      body.appendChild(el("strong", "", "Unlock this PDF with points"));
+      const prog = el("div", "prem-progress");
+      const fill = el("div");
+      fill.style.width = pct + "%";
+      prog.appendChild(fill);
+      body.appendChild(prog);
+      body.appendChild(el("div", "note", "You have " + have + " of " + need + " points. Answer quiz and Quiz Bowl questions to earn more."));
+
+      const pbtn = el("button", "btn btn-primary", "Unlock with my points");
+      pbtn.type = "button";
+      pbtn.style.marginTop = "10px";
+      pbtn.disabled = have < need;
+      pbtn.addEventListener("click", async () => {
+        pbtn.disabled = true;
+        premSay("Checking…");
+        const { data, error } = await sb.rpc("unlock_file_with_points", {
+          p_username: player.name, p_token: player.token, p_file: String(file.id)
+        });
+        if (error) { premSay("Could not check your points. Please try again.", "err"); pbtn.disabled = false; return; }
+        if (!data || !data.ok) {
+          premSay(
+            data && data.reason === "not_enough_points"
+              ? "You need " + data.needed + " points. You have " + data.points + "."
+              : "This PDF cannot be unlocked right now.",
+            "err"
+          );
+          return;
+        }
+        premium.files.push(String(file.id));
+        premiumUnlocked();
+      });
+      body.appendChild(pbtn);
+      body.appendChild(el("div", "prem-or", "— or —"));
+    }
+
+    body.appendChild(el("strong", "", "Use an access code (unlocks all Premium PDFs)"));
+    const row = el("form", "prem-row");
+    row.style.marginTop = "8px";
+    const inp = el("input");
+    inp.type = "text";
+    inp.placeholder = "BB-XXXXX-XXXXX";
+    inp.maxLength = 20;
+    inp.autocomplete = "off";
+    inp.setAttribute("aria-label", "Access code");
+    const rb = el("button", "btn btn-outline", "Redeem");
+    rb.type = "submit";
+    row.appendChild(inp);
+    row.appendChild(rb);
+    row.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!inp.value.trim()) return premSay("Type your access code first.", "err");
+      rb.disabled = true;
+      premSay("Checking…");
+      const { data, error } = await sb.rpc("redeem_code", { p_username: player.name, p_token: player.token, p_code: inp.value });
+      rb.disabled = false;
+      if (error) { premSay("Could not check the code. Please try again.", "err"); return; }
+      if (data && data.ok) { premium.all = true; return premiumUnlocked(); }
+      premSay(
+        data && data.reason === "slow_down"
+          ? "Too many tries. Please wait 10 minutes and try again."
+          : "That code is not valid, or it was already used.",
+        "err"
+      );
+    });
+    body.appendChild(row);
+
+    body.appendChild(el("p", "cm-msg", "")).id = "premMsg";
+  }
+
+  function premiumUnlocked() {
+    const pending = premPending;
+    closePremium();
+    renderAll();
+    if (pending) openDownloadScreen(pending);
+    else alert("Premium unlocked! You can now open the Premium PDFs.");
+  }
+
+  async function openPremium(fileId) {
+    premPending = fileId || null;
+    $("premModal").classList.remove("hidden");
+    renderPremModal();
+    if (player && sb) {
+      await loadPremium();
+      if (!$("premModal").classList.contains("hidden")) {
+        const f = premPending ? allFiles.find((x) => String(x.id) === String(premPending)) : null;
+        if (f && isUnlocked(f)) premiumUnlocked();
+        else renderPremModal();
+      }
+    }
+  }
+
+  function closePremium() {
+    $("premModal").classList.add("hidden");
+    premPending = null;
+  }
+
+  $("premClose").addEventListener("click", closePremium);
+  $("premModal").addEventListener("click", (e) => { if (e.target === $("premModal")) closePremium(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePremium(); });
+
+  function renderAll() {
+    updateCounts();
+    renderHome();
+    renderLibrary();
+    renderPremiumBar();
+    renderSaved();
+    renderDownloads();
+    renderTasks();
+  }
+
+  /* =========================================================
+     NAVIGATION
+     ========================================================= */
+
+  function showView(name) {
+    if (!VIEWS.includes(name)) name = "home";
+    activeView = name;
+    if (name !== "learn") stopVideo();
+
+    VIEWS.forEach((v) => $("view-" + v).classList.toggle("hidden", v !== name));
+
+    document
+      .querySelectorAll(".nav button[data-view]")
+      .forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+
+    $("mobileMenu").classList.remove("open");
+    $("menuBtn").setAttribute("aria-expanded", "false");
+
+    renderAll();
+    if (name === "leaderboard" || name === "practice") refreshBoard();
+    if (name === "community") { cmInit(); loadQa(); }
+    if (name === "ges" && !gesStarted) {
+      gesStarted = true;
+      runGes("Mathematics");
+    }
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll("[data-view]").forEach((b) => {
+    b.addEventListener("click", () => showView(b.dataset.view));
+  });
+
+  document.querySelectorAll("[data-go]").forEach((b) => {
+    b.addEventListener("click", () => showView(b.dataset.go));
+  });
+
+  $("menuBtn").addEventListener("click", () => {
+    const open = $("mobileMenu").classList.toggle("open");
+    $("menuBtn").setAttribute("aria-expanded", String(open));
+  });
+
+  /* =========================================================
+     LIBRARY FILTERS
+     ========================================================= */
+
+  $("searchInput").addEventListener("input", (e) => {
+    query = e.target.value.trim().toLowerCase();
+    renderLibrary();
+  });
+
+  $("classFilters").addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+
+    activeClass = btn.dataset.class;
+    document
+      .querySelectorAll("#classFilters .filter-btn")
+      .forEach((b) => b.classList.toggle("active", b === btn));
+
+    renderLibrary();
+  });
+
+  $("subjectFilters").addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+
+    activeSubject = chip.dataset.subject;
+    renderLibrary();
+  });
+
+  $("clearSaved").addEventListener("click", () => {
+    if (!confirm("Remove all saved bookmarks? The PDFs are not deleted.")) return;
+    writeList(KEYS.saved, []);
+    renderAll();
+  });
+
+  $("clearDownloads").addEventListener("click", () => {
+    if (!confirm("Clear your download history? Files on your device stay there.")) return;
+    writeList(KEYS.downloads, []);
+    writeList(KEYS.extDownloads, []);
+    renderAll();
+  });
+
+  /* =========================================================
+     CARD BUTTONS (save + download)
+     ========================================================= */
+
+  document.addEventListener("click", (e) => {
+    const save = e.target.closest("[data-save]");
+    if (save) {
+      toggleSaved(save.dataset.save);
+      renderAll();
+      return;
+    }
+
+    const un = e.target.closest("[data-unlock]");
+    if (un) {
+      openPremium(un.dataset.unlock);
+      return;
+    }
+
+    const op = e.target.closest("[data-open]");
+    if (op) {
+      openDownloadScreen(op.dataset.open, true);
+      return;
+    }
+
+    const ext = e.target.closest("[data-ext-open]");
+    if (ext) {
+      const item = extDownloads().find((x) => x.id === ext.dataset.extOpen);
+      if (item) {
+        openDownloadFile(
+          {
+            id: item.id,
+            title: item.title,
+            subject: "Ghana GES",
+            type: "Ministry of Education",
+            created_at: item.date,
+            external_url: item.url
+          },
+          true
+        );
+      }
+      return;
+    }
+
+    const dl = e.target.closest("[data-download]");
+    if (dl) openDownloadScreen(dl.dataset.download);
+  });
+
+  /* =========================================================
+     DOWNLOAD FLOW
+     ========================================================= */
+
+  const libraryScreen = $("libraryScreen");
+  const downloadScreen = $("downloadScreen");
+  const continueButton = $("continueButton");
+  const downloadNowButton = $("downloadNowButton");
+  const downloadStatus = $("downloadStatus");
+  const downloadError = $("downloadError");
+  const step1 = $("step1");
+  const step2 = $("step2");
+
+  const readerBox = $("reader");
+  const pdfPagesBox = $("pdfPages");
+  const pdfSave = $("pdfSave");
+  const readerStatus = $("readerStatus");
+
+  const PDFJS_VERSION = "3.11.174";
+  const PDFJS_BASE = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/" + PDFJS_VERSION + "/";
+
+  let pdfDoc = null;
+  let pdfBlob = null;
+  let pdfAbort = null;
+  let pdfToken = 0;
+  let pdfObserver = null;
+  let pdfFrameUrl = "";
+  let pdfjsPromise = null;
+
+  /* ---- "My Downloads" entries for files that live on other websites (GES) ---- */
+
+  function extDownloads() {
+    return readList(KEYS.extDownloads).filter((x) => x && x.id && x.url);
+  }
+
+  function addExtDownload(file) {
+    const list = extDownloads().filter((x) => x.id !== file.id);
+    list.unshift({ id: file.id, title: file.title, url: file.external_url, date: file.created_at || "" });
+    writeList(KEYS.extDownloads, list.slice(0, 100));
+  }
+
+  function createExtCard(item) {
+    const card = el("article", "resource-card downloaded");
+    card.appendChild(el("div", "pdf-icon", "PDF"));
+
+    const info = el("div", "resource-info");
+    info.appendChild(el("h3", "resource-title", item.title || "GES resource"));
+
+    const meta = el("div", "resource-meta");
+    meta.appendChild(el("span", "subject-text", "Ghana GES"));
+    const d = formatDate(item.date);
+    if (d) {
+      meta.appendChild(el("span", "", "•"));
+      meta.appendChild(el("span", "", d));
+    }
+    info.appendChild(meta);
+    card.appendChild(info);
+
+    const actions = el("div", "resource-actions");
+    const open = el("button", "btn btn-primary btn-small", "Open");
+    open.type = "button";
+    open.dataset.extOpen = item.id;
+    actions.appendChild(open);
+    card.appendChild(actions);
+
+    return card;
+  }
+
+  /* ---- opening the download screen ---- */
+
+  function openDownloadScreen(id, direct) {
+    const file = allFiles.find((f) => String(f.id) === String(id));
+
+    if (!file) {
+      alert("This PDF could not be found. Please refresh the page.");
+      return;
+    }
+
+    if (file.premium && !isUnlocked(file)) {
+      openPremium(file.id);
+      return;
+    }
+
+    openDownloadFile(file, direct);
+  }
+
+  function openDownloadFile(file, direct) {
+    currentFile = file;
+    continueStarted = false;
+    returnView = activeView;
+
+    stopVideo();
+    closeReader();
+
+    libraryScreen.classList.add("hidden");
+    downloadScreen.classList.remove("hidden");
+
+    $("downloadTitle").textContent = file.title || "Your PDF";
+    $("downloadMeta").textContent = [file.subject, file.type, formatDate(file.created_at)]
+      .filter(Boolean)
+      .join(" • ");
+    $("downloadMessage").textContent = "Continue to prepare your PDF.";
+
+    continueButton.classList.remove("hidden");
+    continueButton.disabled = false;
+    continueButton.textContent = "Continue";
+
+    downloadNowButton.classList.add("hidden");
+    downloadNowButton.disabled = false;
+    downloadNowButton.textContent = "Open PDF";
+
+    downloadStatus.textContent = "";
+    downloadError.textContent = "";
+
+    step1.classList.add("active");
+    step2.classList.remove("active");
+
+    window.scrollTo(0, 0);
+
+    if (direct) {
+      /* already passed the steps once (opened from My Downloads) */
+      continueStarted = true;
+      continueButton.classList.add("hidden");
+      step1.classList.remove("active");
+      step2.classList.add("active");
+      $("downloadMessage").textContent = "Opening your PDF…";
+      openPdf();
+    }
+  }
+
+  continueButton.addEventListener("click", () => {
+    if (!currentFile || continueStarted) return;
+
+    continueStarted = true;
+    continueButton.disabled = true;
+    continueButton.textContent = "Preparing...";
+
+    let remaining = 3;
+    downloadStatus.textContent = "Preparing... " + remaining;
+
+    const timer = setInterval(() => {
+      remaining--;
+
+      if (remaining > 0) {
+        downloadStatus.textContent = "Preparing... " + remaining;
+        return;
+      }
+
+      clearInterval(timer);
+
+      step1.classList.remove("active");
+      step2.classList.add("active");
+
+      continueButton.classList.add("hidden");
+      downloadNowButton.classList.remove("hidden");
+
+      $("downloadMessage").textContent = "Your PDF is ready. It opens right here on this page.";
+      downloadStatus.textContent = "";
+    }, 1000);
+  });
+
+  /* ---- fetching the file ---- */
+
+  const fmtMB = (n) => (n / 1048576).toFixed(1) + " MB";
+
+  async function fetchBlob(url, signal, onProgress) {
+    const res = await fetch(url, { signal: signal });
+    if (!res.ok) throw new Error("The file could not be downloaded (error " + res.status + ").");
+
+    const total = Number(res.headers.get("Content-Length")) || 0;
+
+    if (!res.body || !res.body.getReader) return res.blob();
+
+    const reader = res.body.getReader();
+    const chunks = [];
+    let got = 0;
+
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      got += value.length;
+      if (onProgress) onProgress(got, total);
+    }
+
+    return new Blob(chunks, { type: "application/pdf" });
+  }
+
+  async function getPdfBlob(file, signal, onProgress) {
+    if (file.external_url) {
+      if (String(file.external_url).indexOf(GES_SITE + "/") !== 0) {
+        throw new Error("This link is not allowed.");
+      }
+      return fetchBlob(file.external_url, signal, onProgress);
+    }
+
+    if (!sb) throw new Error("The backend is not connected.");
+
+    if (file.premium) {
+      if (!player) throw new Error("Join the leaderboard and unlock Premium to open this PDF.");
+      const res = await sb.functions.invoke("premium-url", {
+        body: { username: player.name, token: player.token, fileId: file.id }
+      });
+      if (res.error || !res.data || !res.data.url) {
+        const st = res.error && res.error.context && res.error.context.status;
+        throw new Error(
+          st === 403
+            ? "This PDF is locked. Unlock Premium first."
+            : "Could not open this Premium PDF right now. Please try again."
+        );
+      }
+      return fetchBlob(res.data.url, signal, onProgress);
+    }
+
+    const path = String(file.storage_path || "").replace(/^\/+/, "");
+    if (!path) throw new Error("This file has no storage path.");
+
+    const storage = sb.storage.from(BUCKET);
+    const publicUrl = storage.getPublicUrl(path).data.publicUrl;
+
+    try {
+      return await fetchBlob(publicUrl, signal, onProgress);
+    } catch (err) {
+      if (err && err.name === "AbortError") throw err;
+
+      /* private bucket: use a temporary signed link instead */
+      const { data, error } = await storage.createSignedUrl(path, 600);
+      if (error) throw error;
+      return fetchBlob(data.signedUrl, signal, onProgress);
+    }
+  }
+
+  /* ---- the PDF reader (PDF.js, loaded only when first needed) ---- */
+
+  function loadPdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+
+    if (!pdfjsPromise) {
+      pdfjsPromise = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = PDFJS_BASE + "pdf.min.js";
+        s.onload = () => {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + "pdf.worker.min.js";
+          resolve(window.pdfjsLib);
+        };
+        s.onerror = () => {
+          pdfjsPromise = null;
+          reject(new Error("The PDF reader could not be loaded."));
+        };
+        document.head.appendChild(s);
+      });
+    }
+
+    return pdfjsPromise;
+  }
+
+  function resetReader() {
+    if (pdfAbort) {
+      pdfAbort.abort();
+      pdfAbort = null;
+    }
+    if (pdfObserver) {
+      pdfObserver.disconnect();
+      pdfObserver = null;
+    }
+    if (pdfDoc) {
+      try {
+        pdfDoc.destroy();
+      } catch (e) {}
+      pdfDoc = null;
+    }
+    if (pdfFrameUrl) {
+      URL.revokeObjectURL(pdfFrameUrl);
+      pdfFrameUrl = "";
+    }
+
+    pdfBlob = null;
+    pdfPagesBox.replaceChildren();
+    pdfSave.classList.add("hidden");
+    readerStatus.textContent = "";
+  }
+
+  function closeReader() {
+    pdfToken++;
+    resetReader();
+    readerBox.classList.add("hidden");
+  }
+
+  async function renderPdfPage(doc, n, holder, token) {
+    try {
+      const page = await doc.getPage(n);
+      if (token !== pdfToken) return;
+
+      const width = holder.clientWidth || 360;
+      const v1 = page.getViewport({ scale: 1 });
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const vp = page.getViewport({ scale: (width / v1.width) * dpr });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.floor(vp.width);
+      canvas.height = Math.floor(vp.height);
+
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+      if (token !== pdfToken) return;
+
+      holder.style.height = "auto";
+      holder.replaceChildren(canvas);
+    } catch (e) {
+      if (token === pdfToken) console.warn("Could not draw page " + n, e);
+    }
+  }
+
+  async function buildPdfPages(doc, token) {
+    pdfPagesBox.replaceChildren();
+
+    const first = await doc.getPage(1);
+    const base = first.getViewport({ scale: 1 });
+    const width = pdfPagesBox.clientWidth || 360;
+    const height = Math.round((width * base.height) / base.width);
+
+    /* pages are drawn only when they scroll near the screen (keeps big books fast) */
+    pdfObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          pdfObserver.unobserve(en.target);
+          renderPdfPage(doc, Number(en.target.dataset.page), en.target, token);
+        });
+      },
+      { rootMargin: "800px 0px" }
+    );
+
+    for (let n = 1; n <= doc.numPages; n++) {
+      const holder = el("div", "pdf-page");
+      holder.dataset.page = String(n);
+      holder.style.height = height + "px";
+      pdfPagesBox.appendChild(holder);
+      pdfObserver.observe(holder);
+    }
+  }
+
+  function showFrame(src, note) {
+    pdfPagesBox.replaceChildren();
+
+    const frame = document.createElement("iframe");
+    frame.className = "pdf-frame";
+    frame.title = "PDF viewer";
+    frame.src = src;
+    pdfPagesBox.appendChild(frame);
+
+    readerStatus.textContent = note;
+  }
+
+  function recordOpened(file) {
+    if (file.external_url) addExtDownload(file);
+    else markDownloaded(file.id);
+
+    updateCounts();
+    renderDownloads();
+  }
+
+  async function openPdf() {
+    const file = currentFile;
+    if (!file) return;
+
+    const token = ++pdfToken;
+    resetReader();
+
+    readerBox.classList.remove("hidden");
+    $("readerTitle").textContent = file.title || "PDF";
+    readerStatus.textContent = "Starting…";
+
+    downloadNowButton.disabled = true;
+    downloadNowButton.textContent = "Opening...";
+    downloadStatus.textContent = "Loading your PDF…";
+    downloadError.textContent = "";
+
+    readerBox.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    const controller = new AbortController();
+    pdfAbort = controller;
+    const timer = setTimeout(() => controller.abort(), 180000);
+
+    try {
+      let blob = null;
+
+      try {
+        blob = await getPdfBlob(file, controller.signal, (got, total) => {
+          if (token !== pdfToken) return;
+          readerStatus.textContent =
+            "Loading… " + fmtMB(got) + (total ? " of " + fmtMB(total) : "");
+        });
+      } catch (err) {
+        if (token !== pdfToken) return;
+
+        /* the other website blocked a direct read: show it through a viewer instead */
+        if (file.external_url && !(err && err.name === "AbortError")) {
+          showFrame(
+            "https://docs.google.com/gview?embedded=1&url=" + encodeURIComponent(file.external_url),
+            "Shown through Google's viewer. Saved to My Downloads."
+          );
+          recordOpened(file);
+          downloadStatus.textContent = "Opened below and saved to My Downloads.";
+          return;
+        }
+
+        throw err;
+      }
+
+      if (token !== pdfToken) return;
+
+      readerStatus.textContent = "Preparing pages…";
+      pdfBlob = blob;
+
+      let doc = null;
+      try {
+        const lib = await loadPdfJs();
+        const buffer = await blob.arrayBuffer();
+        if (token !== pdfToken) return;
+        doc = await lib.getDocument({ data: buffer }).promise;
+      } catch (err) {
+        if (token !== pdfToken) return;
+        console.warn("PDF reader unavailable, using the browser viewer:", err);
+
+        pdfFrameUrl = URL.createObjectURL(blob);
+        showFrame(pdfFrameUrl, "Shown in your browser's viewer. Saved to My Downloads.");
+        pdfSave.classList.remove("hidden");
+        recordOpened(file);
+        downloadStatus.textContent = "Opened below and saved to My Downloads.";
+        return;
+      }
+
+      if (token !== pdfToken) {
+        doc.destroy();
+        return;
+      }
+
+      pdfDoc = doc;
+      await buildPdfPages(doc, token);
+      if (token !== pdfToken) return;
+
+      readerStatus.textContent =
+        doc.numPages + (doc.numPages === 1 ? " page" : " pages") + " · Saved to My Downloads";
+      pdfSave.classList.remove("hidden");
+
+      recordOpened(file);
+      downloadStatus.textContent = "Opened below and saved to My Downloads.";
+    } catch (err) {
+      if (token !== pdfToken) return;
+
+      console.error("Open PDF error:", err);
+
+      readerBox.classList.add("hidden");
+      readerStatus.textContent = "";
+      downloadStatus.textContent = "Could not open the PDF.";
+      downloadError.textContent =
+        err && err.name === "AbortError"
+          ? "It took too long to load. Check your connection and try again."
+          : err && err.message
+          ? err.message
+          : String(err);
+    } finally {
+      clearTimeout(timer);
+      if (token === pdfToken) {
+        downloadNowButton.disabled = false;
+        downloadNowButton.textContent = "Open PDF";
+        downloadNowButton.classList.remove("hidden");
+      }
+    }
+  }
+
+  downloadNowButton.addEventListener("click", openPdf);
+
+  /* save a copy to the phone/computer (no new tab: it is a download of the file already loaded) */
+  pdfSave.addEventListener("click", () => {
+    if (!pdfBlob || !currentFile) return;
+
+    const url = URL.createObjectURL(pdfBlob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = safeFileName(currentFile.title || "Busy-Brains-PDF") + ".pdf";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+    downloadStatus.textContent = "Saved to your device.";
+  });
+
+  $("readerClose").addEventListener("click", () => {
+    closeReader();
+    downloadStatus.textContent = "";
+    downloadNowButton.classList.remove("hidden");
+    window.scrollTo(0, 0);
+  });
+
+  $("backButton").addEventListener("click", () => {
+    currentFile = null;
+    closeReader();
+
+    downloadScreen.classList.add("hidden");
+    libraryScreen.classList.remove("hidden");
+
+    showView(returnView);
+  });
+
+  /* =========================================================
+     SUBJECT QUIZZES (20 questions each)
+     Each item: [question, correct answer, wrong, wrong, wrong]
+     ========================================================= */
+
+  const QUIZ_BANK = {
+    maths: {
+      name: "Core Mathematics",
+      icon: "➗",
+      items: [
+        ["Simplify 3/4 + 1/2.", "5/4", "4/6", "1 1/2", "3/8"],
+        ["Solve for x: 3x − 5 = 16.", "x = 7", "x = 3", "x = 11/3", "x = 21"],
+        ["What is 15% of 80?", "12", "15", "8", "10"],
+        ["What is the LCM of 6 and 8?", "24", "12", "48", "14"],
+        ["What is the value of 2³ × 2²?", "32", "10", "16", "64"],
+        ["Express 0.25 as a fraction in its simplest form.", "1/4", "1/2", "1/5", "2/5"],
+        ["Find the gradient of the line through (1, 2) and (3, 6).", "2", "1", "3", "4"],
+        ["What is the sum of the interior angles of a triangle?", "180°", "90°", "270°", "360°"],
+        ["Find the perimeter of a rectangle 8 cm long and 5 cm wide.", "26 cm", "13 cm", "40 cm", "30 cm"],
+        ["Simplify 5(x + 2) − 3x.", "2x + 10", "8x + 10", "2x + 2", "5x + 7"],
+        ["Which is the next prime number after 7?", "11", "9", "13", "8"],
+        ["Find the median of 3, 7, 5, 9, 1.", "5", "7", "3", "9"],
+        ["What is the square root of 144?", "12", "11", "14", "72"],
+        ["Solve x² − 9 = 0.", "x = ±3", "x = 3 only", "x = 9", "x = ±9"],
+        ["Find the mean of 4, 6, 8, 10 and 12.", "8", "6", "7", "9"],
+        ["Convert 0.5 to a percentage.", "50%", "5%", "0.5%", "500%"],
+        ["Find the simple interest on GH¢500 at 10% per year for 2 years.", "GH¢100", "GH¢50", "GH¢150", "GH¢200"],
+        ["Find the area of a triangle with base 10 cm and height 6 cm.", "30 cm²", "60 cm²", "16 cm²", "36 cm²"],
+        ["If a : b = 2 : 3 and a = 10, find b.", "15", "12", "20", "30"],
+        ["Write 4500 in standard form.", "4.5 × 10³", "4.5 × 10²", "45 × 10²", "0.45 × 10⁴"]
+      ]
+    },
+    science: {
+      name: "Integrated Science",
+      icon: "🔬",
+      items: [
+        ["What is the basic unit of life?", "The cell", "The atom", "The tissue", "The organ"],
+        ["Which gas do plants take in for photosynthesis?", "Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"],
+        ["Which of these is a renewable source of energy?", "Solar energy", "Coal", "Petroleum", "Natural gas"],
+        ["What is the chemical symbol for gold?", "Au", "Ag", "Gd", "Go"],
+        ["Which blood vessels carry blood away from the heart?", "Arteries", "Veins", "Capillaries", "Venules"],
+        ["Which state of matter has a fixed volume but no fixed shape?", "Liquid", "Solid", "Gas", "Plasma"],
+        ["Which organ filters the blood to produce urine?", "Kidney", "Liver", "Lung", "Stomach"],
+        ["What is the SI unit of mass?", "Kilogram", "Gram", "Newton", "Litre"],
+        ["A lack of which vitamin causes scurvy?", "Vitamin C", "Vitamin A", "Vitamin B", "Vitamin D"],
+        ["Which force pulls objects towards the Earth?", "Gravity", "Friction", "Magnetism", "Tension"],
+        ["At what temperature does pure water boil at sea level?", "100 °C", "50 °C", "90 °C", "120 °C"],
+        ["Which part of a plant absorbs water from the soil?", "Roots", "Leaves", "Stem", "Flowers"],
+        ["A pure substance made of two or more elements chemically joined is a:", "Compound", "Mixture", "Solution", "Alloy"],
+        ["Which of these is a mixture?", "Air", "Pure water", "Oxygen", "Sodium chloride"],
+        ["Malaria is caused by a parasite called:", "Plasmodium", "Salmonella", "Vibrio", "Bacillus"],
+        ["The pH of an acid is:", "Less than 7", "Greater than 7", "Equal to 7", "Always 14"],
+        ["Which instrument is used to measure temperature?", "Thermometer", "Barometer", "Ammeter", "Hydrometer"],
+        ["Which part of the cell contains the genetic material?", "Nucleus", "Cell wall", "Cytoplasm", "Vacuole"],
+        ["What is the change from water vapour to liquid water called?", "Condensation", "Evaporation", "Sublimation", "Melting"],
+        ["Which planet is closest to the Sun?", "Mercury", "Venus", "Earth", "Mars"]
+      ]
+    },
+    english: {
+      name: "English Language",
+      icon: "📖",
+      items: [
+        ["What is the plural of “child”?", "Children", "Childs", "Childrens", "Childes"],
+        ["Choose the antonym of “generous”.", "Stingy", "Kind", "Rich", "Polite"],
+        ["Choose the synonym of “rapid”.", "Fast", "Slow", "Weak", "Late"],
+        ["Fill in the blank: She ___ to school every day.", "goes", "go", "going", "gone"],
+        ["What is the past tense of “buy”?", "Bought", "Buyed", "Boughten", "Buying"],
+        ["Which of these words is a noun?", "Happiness", "Quickly", "Beautiful", "Run"],
+        ["In “The cat sat on the mat”, which word is the preposition?", "on", "cat", "sat", "mat"],
+        ["Choose the correct spelling.", "Necessary", "Neccessary", "Necesary", "Nessesary"],
+        ["A word that describes a noun is called a(n):", "Adjective", "Verb", "Adverb", "Pronoun"],
+        ["In “He runs quickly”, the word “quickly” is a(n):", "Adverb", "Adjective", "Noun", "Verb"],
+        ["“The wind whispered through the trees” is an example of:", "Personification", "Simile", "Metaphor", "Hyperbole"],
+        ["“As brave as a lion” is a:", "Simile", "Metaphor", "Idiom", "Proverb"],
+        ["Fill in the blank: Neither of the boys ___ present.", "was", "were", "are", "have been"],
+        ["Which punctuation mark ends a question?", "Question mark", "Full stop", "Comma", "Colon"],
+        ["Complete the proverb: A stitch in time saves ___.", "nine", "one", "ten", "time"],
+        ["Fill in the blank: I have ___ umbrella.", "an", "a", "the", "some"],
+        ["Choose the opposite of “ancient”.", "Modern", "Old", "Historic", "Past"],
+        ["Which sentence is in the passive voice?", "The ball was kicked by Kofi.", "Kofi kicked the ball.", "Kofi is kicking the ball.", "Kofi will kick the ball."],
+        ["What does the idiom “break the ice” mean?", "Start a friendly conversation", "Damage something", "Feel very cold", "End an argument"],
+        ["What is the collective noun for a group of fish?", "Shoal", "Herd", "Pride", "Flock"]
+      ]
+    },
+    social: {
+      name: "Social Studies",
+      icon: "🇬🇭",
+      items: [
+        ["In which year did Ghana gain independence?", "1957", "1947", "1960", "1966"],
+        ["Who was the first President of Ghana?", "Kwame Nkrumah", "J. B. Danquah", "Kofi Busia", "Jerry Rawlings"],
+        ["What is the capital city of Ghana?", "Accra", "Kumasi", "Tamale", "Cape Coast"],
+        ["What is the name of Ghana's currency?", "Cedi", "Naira", "Rand", "Dalasi"],
+        ["How many regions does Ghana have?", "16", "10", "12", "14"],
+        ["The Black Star in Ghana's flag stands for:", "African freedom", "The sun", "Gold", "Mining"],
+        ["Which is the longest river in Ghana?", "Volta", "Pra", "Ankobra", "Tano"],
+        ["On what date is Ghana's Independence Day?", "6th March", "1st July", "7th December", "4th February"],
+        ["Which arm of government makes laws?", "The Legislature", "The Executive", "The Judiciary", "The Police"],
+        ["What is the name of Ghana's law-making body?", "Parliament", "Council of State", "Cabinet", "Supreme Court"],
+        ["What is the minimum voting age in Ghana?", "18 years", "16 years", "21 years", "25 years"],
+        ["Which crop is Ghana most famous for exporting?", "Cocoa", "Cassava", "Yam", "Maize"],
+        ["Lake Volta was formed by a dam built at:", "Akosombo", "Bui", "Kpong", "Weija"],
+        ["What is the official language of Ghana?", "English", "Twi", "Ga", "Hausa"],
+        ["Ghana was once known as the Gold Coast under which colonial power?", "Britain", "France", "Portugal", "Germany"],
+        ["Which body organises elections in Ghana?", "Electoral Commission", "NCCE", "GES", "Ghana Police Service"],
+        ["Which of these is a duty of a good citizen?", "Paying taxes", "Cheating in exams", "Littering", "Dodging duties"],
+        ["In which part of Africa is Ghana located?", "West Africa", "North Africa", "East Africa", "Southern Africa"],
+        ["The famous kente cloth is mostly associated with which people?", "Ashanti", "Ga", "Frafra", "Nzema"],
+        ["What is Ghana's national motto?", "Freedom and Justice", "Peace and Prosperity", "Unity and Progress", "Work and Happiness"]
+      ]
+    },
+    physics: {
+      name: "Physics",
+      icon: "⚡",
+      items: [
+        ["What is the SI unit of force?", "Newton", "Joule", "Watt", "Pascal"],
+        ["What is the SI unit of electric current?", "Ampere", "Volt", "Ohm", "Watt"],
+        ["Which formula gives speed?", "Distance ÷ time", "Time ÷ distance", "Mass × distance", "Force × time"],
+        ["Which of these is a vector quantity?", "Velocity", "Speed", "Mass", "Time"],
+        ["The acceleration due to gravity on Earth is about:", "10 m/s²", "1 m/s²", "100 m/s²", "0.1 m/s²"],
+        ["Which instrument measures electric current?", "Ammeter", "Voltmeter", "Thermometer", "Barometer"],
+        ["Which equation represents Ohm's law?", "V = IR", "F = ma", "P = IV²", "E = mc²"],
+        ["The energy an object has because of its motion is:", "Kinetic energy", "Potential energy", "Heat energy", "Chemical energy"],
+        ["What is the SI unit of power?", "Watt", "Joule", "Newton", "Hertz"],
+        ["The bending of light as it passes from one medium to another is called:", "Refraction", "Reflection", "Diffraction", "Dispersion"],
+        ["Which type of lens converges (brings together) light rays?", "Convex lens", "Concave lens", "Plane lens", "Cylindrical lens"],
+        ["Sound cannot travel through:", "A vacuum", "Water", "Air", "Steel"],
+        ["Pressure is calculated as:", "Force ÷ area", "Force × area", "Mass ÷ volume", "Work ÷ time"],
+        ["Which of these is the best conductor of electricity?", "Copper", "Rubber", "Wood", "Plastic"],
+        ["What is the unit of frequency?", "Hertz", "Decibel", "Metre", "Kelvin"],
+        ["A force acts on a 5 kg mass giving it an acceleration of 2 m/s². What is the force?", "10 N", "2.5 N", "7 N", "25 N"],
+        ["How does heat mainly travel through liquids and gases?", "Convection", "Conduction", "Radiation only", "Insulation"],
+        ["Which electromagnetic wave has the longest wavelength?", "Radio waves", "X-rays", "Gamma rays", "Ultraviolet"],
+        ["“Every action has an equal and opposite reaction” is Newton's:", "Third law", "First law", "Second law", "Law of gravity"],
+        ["How much work is done by a 20 N force moving an object 3 m in its direction?", "60 J", "23 J", "17 J", "6.7 J"]
+      ]
+    },
+    chemistry: {
+      name: "Chemistry",
+      icon: "🧪",
+      items: [
+        ["What is the chemical symbol for sodium?", "Na", "S", "So", "Sn"],
+        ["What is the chemical formula of water?", "H₂O", "HO₂", "H₂O₂", "OH"],
+        ["What is the pH of a neutral solution?", "7", "0", "10", "14"],
+        ["Which gas is given off when a metal reacts with an acid?", "Hydrogen", "Oxygen", "Nitrogen", "Chlorine"],
+        ["The atomic number of an atom is the number of its:", "Protons", "Neutrons", "Electrons only", "Molecules"],
+        ["Which of these is a noble gas?", "Helium", "Oxygen", "Nitrogen", "Chlorine"],
+        ["What is the chemical formula of table salt?", "NaCl", "KCl", "NaOH", "CaCO₃"],
+        ["Which gas makes up most of the air?", "Nitrogen", "Oxygen", "Carbon dioxide", "Argon"],
+        ["A bond formed by the sharing of electrons is called:", "A covalent bond", "An ionic bond", "A metallic bond", "A hydrogen bond"],
+        ["A substance that turns red litmus paper blue is:", "A base", "An acid", "A salt", "Neutral"],
+        ["What charge does an electron carry?", "Negative", "Positive", "No charge", "Variable"],
+        ["Separating a liquid from a solution by boiling and condensing is called:", "Distillation", "Filtration", "Evaporation to dryness", "Chromatography"],
+        ["What is the chemical formula of carbon dioxide?", "CO₂", "CO", "C₂O", "CH₄"],
+        ["Which metal is liquid at room temperature?", "Mercury", "Iron", "Copper", "Zinc"],
+        ["Rusting of iron needs:", "Oxygen and water", "Nitrogen only", "Carbon dioxide only", "Helium"],
+        ["Group 1 elements of the periodic table are called:", "Alkali metals", "Halogens", "Noble gases", "Transition metals"],
+        ["How many electrons does a neutral sodium atom (atomic number 11) have?", "11", "1", "12", "23"],
+        ["Which of these is an acid?", "HCl", "NaOH", "NaCl", "KOH"],
+        ["What is the unit for the amount of a substance?", "Mole", "Gram", "Litre", "Kelvin"],
+        ["A mixture of two or more metals is called:", "An alloy", "A compound", "A solution", "An ore"]
+      ]
+    },
+    biology: {
+      name: "Biology",
+      icon: "🌿",
+      items: [
+        ["Which organelle is the “powerhouse” of the cell?", "Mitochondrion", "Nucleus", "Ribosome", "Vacuole"],
+        ["Which structure is found in plant cells but not animal cells?", "Cell wall", "Cell membrane", "Nucleus", "Cytoplasm"],
+        ["What is the process by which green plants make their food?", "Photosynthesis", "Respiration", "Digestion", "Excretion"],
+        ["Which blood cells carry oxygen?", "Red blood cells", "White blood cells", "Platelets", "Plasma"],
+        ["Which green pigment traps light for photosynthesis?", "Chlorophyll", "Haemoglobin", "Melanin", "Keratin"],
+        ["Which organs are used for gaseous exchange in humans?", "Lungs", "Kidneys", "Liver", "Heart"],
+        ["What is the basic unit of heredity?", "Gene", "Cell", "Tissue", "Enzyme"],
+        ["Which enzyme in saliva starts the digestion of starch?", "Amylase", "Pepsin", "Lipase", "Trypsin"],
+        ["Which vitamin is made in the skin with the help of sunlight?", "Vitamin D", "Vitamin A", "Vitamin B", "Vitamin K"],
+        ["What are the smallest blood vessels called?", "Capillaries", "Arteries", "Veins", "Aortae"],
+        ["How many legs does an insect have?", "6", "4", "8", "10"],
+        ["The loss of water vapour from the leaves of a plant is called:", "Transpiration", "Respiration", "Germination", "Osmosis"],
+        ["How many chambers does the human heart have?", "4", "2", "3", "5"],
+        ["An organism that makes its own food is called a:", "Producer", "Consumer", "Decomposer", "Parasite"],
+        ["Which cells carry nerve impulses?", "Neurones", "Red blood cells", "Muscle fibres", "Guard cells"],
+        ["What does DNA stand for?", "Deoxyribonucleic acid", "Dinitrogen acid", "Dioxy nucleic anhydride", "Double nucleic acid"],
+        ["Which mosquito transmits the malaria parasite?", "Female Anopheles", "Male Anopheles", "Culex", "Aedes only"],
+        ["Which part of a flower produces pollen?", "Anther", "Stigma", "Ovary", "Petal"],
+        ["Which ABO blood group is the universal donor?", "O", "A", "B", "AB"],
+        ["Which type of cell division produces gametes (sex cells)?", "Meiosis", "Mitosis", "Binary fission", "Budding"]
+      ]
+    },
+    ict: {
+      name: "ICT",
+      icon: "💻",
+      items: [
+        ["What does CPU stand for?", "Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Control Power Unit"],
+        ["Which of these is an input device?", "Keyboard", "Monitor", "Printer", "Speaker"],
+        ["Which of these is an output device?", "Monitor", "Mouse", "Scanner", "Keyboard"],
+        ["RAM is a type of:", "Temporary memory", "Permanent storage", "Input device", "Operating system"],
+        ["Which of these is an operating system?", "Windows", "Chrome", "Excel", "Google"],
+        ["What does WWW stand for?", "World Wide Web", "World Web Window", "Wide World Web", "Web World Wire"],
+        ["Which of these is a web browser?", "Google Chrome", "Microsoft Word", "Windows", "Photoshop"],
+        ["Which file extension is used by modern Microsoft Word documents?", ".docx", ".xlsx", ".pptx", ".jpg"],
+        ["Which keyboard shortcut copies selected text?", "Ctrl + C", "Ctrl + V", "Ctrl + X", "Ctrl + Z"],
+        ["Which keyboard shortcut pastes copied text?", "Ctrl + V", "Ctrl + C", "Ctrl + P", "Ctrl + S"],
+        ["Which program is mainly used for spreadsheets?", "Microsoft Excel", "Microsoft Word", "Notepad", "Paint"],
+        ["How many bits are in one byte?", "8", "4", "16", "10"],
+        ["Harmful software designed to damage or spy on a computer is called:", "Malware", "Freeware", "Firmware", "Hardware"],
+        ["Which of these is the strongest password?", "A mix of letters, numbers and symbols", "Your name", "12345678", "password"],
+        ["HTML is used to:", "Create web pages", "Edit photos", "Write documents only", "Play music"],
+        ["Which device connects different networks and directs data?", "Router", "Mouse", "Monitor", "Scanner"],
+        ["Which of these is a search engine?", "Google", "Excel", "Linux", "Paint"],
+        ["What is the name of a single box location in a spreadsheet, like A1?", "Cell reference", "Row title", "Macro", "Header"],
+        ["Which of these provides permanent storage in a computer?", "Hard disk", "RAM", "Cache", "Register"],
+        ["Which symbol is always found in an email address?", "@", "#", "%", "&"]
+      ]
+    }
+  };
+
+  const QUIZ_POINTS = 10;
+  const BEST_KEY = "busybrains_quiz_best";
+
+  function shuffle(list) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function getBest() {
+    try {
+      const v = JSON.parse(localStorage.getItem(BEST_KEY) || "{}");
+      return v && typeof v === "object" ? v : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function setBest(key, value) {
+    const all = getBest();
+    if (!(all[key] >= value)) {
+      all[key] = value;
+      try {
+        localStorage.setItem(BEST_KEY, JSON.stringify(all));
+      } catch (e) {}
+    }
+  }
+
+  let quiz = null; /* { key, items, i, correct, answered } */
+
+  const quizNext = $("quizNext");
+  const quizRestart = $("quizRestart");
+
+  function renderQuizPicker() {
+    const box = $("quizPicker");
+    const best = getBest();
+    box.replaceChildren();
+
+    Object.keys(QUIZ_BANK).forEach((key) => {
+      const subject = QUIZ_BANK[key];
+      const card = el("button", "quiz-subject");
+      card.type = "button";
+      card.dataset.quiz = key;
+      card.appendChild(el("span", "quiz-subject-icon", subject.icon));
+      card.appendChild(el("strong", "", subject.name));
+      card.appendChild(
+        el(
+          "small",
+          "",
+          subject.items.length + " questions" + (best[key] !== undefined ? " · Best " + best[key] + "/" + subject.items.length : "")
+        )
+      );
+      box.appendChild(card);
+    });
+  }
+
+  function startQuiz(key) {
+    const subject = QUIZ_BANK[key];
+    if (!subject) return;
+
+    const items = shuffle(subject.items).map((row) => ({
+      q: row[0],
+      answer: row[1],
+      options: shuffle(row.slice(1))
+    }));
+
+    quiz = { key: key, items: items, i: 0, correct: 0, answered: false };
+
+    $("quizPicker").classList.add("hidden");
+    $("quizPanel").classList.remove("hidden");
+    $("quizTitle").textContent = subject.icon + " " + subject.name;
+
+    renderQuestion();
+    $("quizPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function updateQuizScoreLine() {
+    if (!quiz) return;
+    let text = "Correct: " + quiz.correct + "/" + quiz.items.length;
+    if (player) text += " · Your points: " + player.points;
+    $("quizScoreLine").textContent = text;
+  }
+
+  function renderQuestion() {
+    const item = quiz.items[quiz.i];
+    quiz.answered = false;
+
+    $("quizProgress").textContent = "Question " + (quiz.i + 1) + " of " + quiz.items.length;
+    $("quizQuestion").textContent = item.q;
+
+    const list = $("quizOptions");
+    list.replaceChildren();
+
+    item.options.forEach((text) => {
+      const b = el("button", "option", text);
+      b.type = "button";
+      list.appendChild(b);
+    });
+
+    $("quizFeedback").classList.add("hidden");
+    quizNext.textContent = quiz.i === quiz.items.length - 1 ? "See my score" : "Next question";
+    quizNext.disabled = true;
+    quizNext.classList.remove("hidden");
+    quizRestart.classList.add("hidden");
+    updateQuizScoreLine();
+  }
+
+  $("quizOptions").addEventListener("click", (e) => {
+    const btn = e.target.closest(".option");
+    if (!btn || !quiz || quiz.answered) return;
+
+    quiz.answered = true;
+
+    const item = quiz.items[quiz.i];
+    const right = btn.textContent === item.answer;
+    if (right) quiz.correct++;
+
+    document.querySelectorAll("#quizOptions .option").forEach((o) => {
+      if (o.textContent === item.answer) o.classList.add("correct");
+      else if (o === btn) o.classList.add("wrong");
+      o.disabled = true;
+    });
+
+    const fb = $("quizFeedback");
+    fb.textContent = right
+      ? "Correct! +" + QUIZ_POINTS + " points" + (player ? "" : " (join the leaderboard to keep your points)")
+      : "Not quite. The correct answer is: " + item.answer;
+    fb.classList.remove("hidden");
+
+    quizNext.disabled = false;
+    recordAnswer(right);
+    updateQuizScoreLine();
+  });
+
+  quizNext.addEventListener("click", () => {
+    if (!quiz) return;
+
+    if (quiz.i < quiz.items.length - 1) {
+      quiz.i++;
+      renderQuestion();
+      return;
+    }
+
+    const total = quiz.items.length;
+    setBest(quiz.key, quiz.correct);
+
+    $("quizProgress").textContent = "Quiz complete";
+    $("quizQuestion").textContent = "You scored " + quiz.correct + " out of " + total + ".";
+    $("quizOptions").replaceChildren();
+
+    const fb = $("quizFeedback");
+    fb.textContent =
+      quiz.correct === total
+        ? "Perfect score! Brilliant work."
+        : quiz.correct >= total * 0.7
+        ? "Great job! Try again to beat your score."
+        : "Keep practising. Review the topics you missed and try again.";
+    fb.classList.remove("hidden");
+
+    quizNext.classList.add("hidden");
+    quizRestart.classList.remove("hidden");
+
+    finishQuizOnBoard();
+    renderQuizPicker();
+  });
+
+  quizRestart.addEventListener("click", () => {
+    if (quiz) startQuiz(quiz.key);
+  });
+
+  $("quizBack").addEventListener("click", () => {
+    quiz = null;
+    $("quizPanel").classList.add("hidden");
+    $("quizPicker").classList.remove("hidden");
+    renderQuizPicker();
+  });
+
+  $("quizPicker").addEventListener("click", (e) => {
+    const card = e.target.closest(".quiz-subject");
+    if (card) startQuiz(card.dataset.quiz);
+  });
+
+  /* =========================================================
+     LEADERBOARD (Supabase: join with a username only)
+     ========================================================= */
+
+  const LB_NAME_KEY = "busybrains_player_name";
+  const LB_TOKEN_KEY = "busybrains_player_token";
+  const NAME_RE = /^[A-Za-z0-9_]{3,20}$/;
+
+  let player = null; /* { name, token, points, correct, answered, quizzes, rank } */
+  let boardRows = [];
+  let boardError = "";
+  let boardTimer = null;
+  let barMode = "";
+  let lbQueue = Promise.resolve();
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function makeToken() {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function loadPlayer() {
+    try {
+      const name = localStorage.getItem(LB_NAME_KEY);
+      const token = localStorage.getItem(LB_TOKEN_KEY);
+      if (name && token && NAME_RE.test(name)) {
+        player = { name: name, token: token, points: 0, correct: 0, answered: 0, quizzes: 0, rank: null };
+      }
+    } catch (e) {}
+  }
+
+  function savePlayer() {
+    try {
+      if (player) {
+        localStorage.setItem(LB_NAME_KEY, player.name);
+        localStorage.setItem(LB_TOKEN_KEY, player.token);
+      } else {
+        localStorage.removeItem(LB_NAME_KEY);
+        localStorage.removeItem(LB_TOKEN_KEY);
+      }
+    } catch (e) {}
+  }
+
+  function clearPlayer() {
+    player = null;
+    premium = { all: false, files: [], points: 0, needed: premium.needed };
+    savePlayer();
+    barMode = "";
+    renderPlayerSlots();
+  }
+
+  function friendlyError(err) {
+    const msg = err && err.message ? err.message : "";
+    if (msg.includes("username_taken")) return "That username is already taken. Please choose another.";
+    if (msg.includes("invalid_username")) return "Use 3 to 20 letters, numbers or underscores (_) only.";
+    if (/does not exist|schema cache|42P01|PGRST/i.test(msg) || (err && err.code === "42883"))
+      return "The leaderboard has not been set up yet.";
+    return "Could not reach the leaderboard. Please try again.";
+  }
+
+  /* ---- player bar (shown on Practice and Leaderboard pages) ---- */
+
+  function buildPlayerBar() {
+    const wrap = el("div", "panel player-bar");
+
+    if (player) {
+      const info = el("div", "player-info");
+      const name = el("div", "player-name");
+      name.appendChild(el("strong", "", "👤 " + player.name));
+      info.appendChild(name);
+
+      const stats = el(
+        "div",
+        "note",
+        player.points +
+          " points · " +
+          player.correct +
+          " correct · " +
+          player.quizzes +
+          " quizzes finished" +
+          (player.rank ? " · Rank #" + player.rank : "")
+      );
+      info.appendChild(stats);
+      wrap.appendChild(info);
+
+      const actions = el("div", "player-actions");
+      const leave = el("button", "btn btn-outline btn-small", "Leave leaderboard");
+      leave.type = "button";
+      leave.dataset.leave = "1";
+      actions.appendChild(leave);
+      wrap.appendChild(actions);
+      return wrap;
+    }
+
+    const text = el("div", "player-info");
+    text.appendChild(el("strong", "", "🏆 Join the leaderboard"));
+    text.appendChild(
+      el("div", "note", "Pick a username (3–20 letters, numbers or _). No email or password needed. Your points update as you answer.")
+    );
+    wrap.appendChild(text);
+
+    const form = el("form", "join-form");
+    form.setAttribute("autocomplete", "off");
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.name = "username";
+    input.placeholder = "Choose a username";
+    input.maxLength = 20;
+    input.required = true;
+    input.setAttribute("aria-label", "Username");
+    form.appendChild(input);
+
+    const btn = el("button", "btn btn-primary", "Join");
+    btn.type = "submit";
+    form.appendChild(btn);
+
+    wrap.appendChild(form);
+    wrap.appendChild(el("div", "join-msg error"));
+    return wrap;
+  }
+
+  function renderPlayerSlots() {
+    const mode = player ? "in" : "out";
+    if (mode === "out" && barMode === "out") return; /* don't wipe what is being typed */
+    barMode = mode;
+
+    ["playerSlotQuiz", "playerSlotQb", "playerSlotCm", "playerSlotBoard"].forEach((id) => {
+      const slot = $(id);
+      if (slot) slot.replaceChildren(buildPlayerBar());
+    });
+  }
+
+  document.addEventListener("submit", async (e) => {
+    const form = e.target.closest(".join-form");
+    if (!form) return;
+    e.preventDefault();
+
+    const msg = form.parentElement.querySelector(".join-msg");
+    const name = form.elements.username.value.trim();
+
+    if (!NAME_RE.test(name)) {
+      msg.textContent = "Use 3 to 20 letters, numbers or underscores (_) only.";
+      return;
+    }
+    if (!sb) {
+      msg.textContent = "The leaderboard is not connected.";
+      return;
+    }
+
+    msg.textContent = "Joining…";
+    form.querySelector("button").disabled = true;
+
+    let token = "";
+    try {
+      token = localStorage.getItem(LB_TOKEN_KEY) || "";
+    } catch (err) {}
+    if (token.length < 16) token = makeToken();
+
+    const { error } = await sb.rpc("join_leaderboard", { p_username: name, p_token: token });
+
+    if (error) {
+      msg.textContent = friendlyError(error);
+      form.querySelector("button").disabled = false;
+      return;
+    }
+
+    player = { name: name, token: token, points: 0, correct: 0, answered: 0, quizzes: 0, rank: null };
+    savePlayer();
+    barMode = "";
+    renderPlayerSlots();
+    refreshBoard();
+    loadPremium();
+  });
+
+  document.addEventListener("click", async (e) => {
+    const leave = e.target.closest("[data-leave]");
+    if (!leave || !player) return;
+
+    if (!confirm("Leave the leaderboard? Your username and points will be removed.")) return;
+
+    const { name, token } = player;
+    if (sb) await sb.rpc("leave_leaderboard", { p_username: name, p_token: token });
+
+    clearPlayer();
+    refreshBoard();
+  });
+
+  /* ---- sending answers (queued so they stay in order) ---- */
+
+  function queueRpc(fn, args) {
+    lbQueue = lbQueue.then(async () => {
+      let data = null;
+      try {
+        const res = await sb.rpc(fn, args);
+        if (res.error) throw res.error;
+        data = res.data;
+      } catch (err) {
+        const msg = err && err.message ? err.message : "";
+        if (msg.includes("invalid_player")) clearPlayer();
+        else if (!/too_fast|slow_down/.test(msg)) console.warn("Leaderboard update failed:", msg);
+      }
+      await sleep(700);
+      return data;
+    });
+    return lbQueue;
+  }
+
+  function applyStats(d) {
+    if (!d || !player) return;
+    player.points = d.points;
+    player.correct = d.correct_answers;
+    player.answered = d.questions_answered;
+    player.quizzes = d.quizzes_completed;
+    barMode = "";
+    renderPlayerSlots();
+    updateQuizScoreLine();
+  }
+
+  function recordAnswer(correct) {
+    if (!player || !sb) return;
+
+    /* show the points straight away, the server confirms right after */
+    if (correct) player.points += QUIZ_POINTS;
+
+    queueRpc("record_answer", {
+      p_username: player.name,
+      p_token: player.token,
+      p_correct: !!correct
+    }).then(applyStats);
+  }
+
+  function finishQuizOnBoard() {
+    if (!player || !sb) return;
+
+    queueRpc("finish_quiz", { p_username: player.name, p_token: player.token }).then((d) => {
+      applyStats(d);
+      refreshBoard();
+    });
+  }
+
+  /* ---- reading the board ---- */
+
+  function renderRows(container, rows, limit) {
+    container.replaceChildren();
+
+    if (boardError) {
+      container.appendChild(el("div", "empty", boardError));
+      return;
+    }
+
+    if (!rows.length) {
+      const e = el("div", "empty");
+      e.appendChild(el("strong", "", "No scores yet"));
+      e.appendChild(document.createTextNode("Join and be the first on the board!"));
+      container.appendChild(e);
+      return;
+    }
+
+    const medals = ["🥇", "🥈", "🥉"];
+
+    rows.slice(0, limit).forEach((row, i) => {
+      const mine = player && row.username_key === player.name.toLowerCase();
+      const line = el("div", "lb-row" + (mine ? " me" : ""));
+
+      line.appendChild(el("span", "lb-rank", i < 3 ? medals[i] : String(i + 1)));
+
+      const who = el("span", "lb-name");
+      who.appendChild(el("strong", "", row.display_name + (mine ? " (you)" : "")));
+      who.appendChild(el("small", "", row.correct_answers + " correct · " + row.quizzes_completed + " quizzes"));
+      line.appendChild(who);
+
+      line.appendChild(el("span", "lb-points", row.points + " pts"));
+      container.appendChild(line);
+    });
+  }
+
+  function renderBoards() {
+    renderRows($("lbList"), boardRows, 50);
+    renderRows($("miniBoard"), boardRows, 5);
+  }
+
+  async function syncMe() {
+    if (!player || !sb) return;
+
+    const { data, error } = await sb
+      .from("leaderboard")
+      .select("points,correct_answers,questions_answered,quizzes_completed")
+      .eq("username_key", player.name.toLowerCase())
+      .maybeSingle();
+
+    if (error) return;
+
+    if (!data) {
+      /* the account was removed on the server */
+      clearPlayer();
+      return;
+    }
+
+    player.points = data.points;
+    player.correct = data.correct_answers;
+    player.answered = data.questions_answered;
+    player.quizzes = data.quizzes_completed;
+
+    const ahead = await sb
+      .from("leaderboard")
+      .select("username_key", { count: "exact", head: true })
+      .gt("points", data.points);
+
+    player.rank = ahead.error ? null : (ahead.count || 0) + 1;
+
+    barMode = "";
+    renderPlayerSlots();
+    updateQuizScoreLine();
+  }
+
+  async function refreshBoard() {
+    if (!sb) {
+      boardError = "The leaderboard is not connected.";
+      renderBoards();
+      return;
+    }
+
+    const { data, error } = await sb
+      .from("leaderboard")
+      .select("username_key,display_name,points,correct_answers,quizzes_completed")
+      .order("points", { ascending: false })
+      .order("updated_at", { ascending: true })
+      .limit(50);
+
+    if (error) {
+      console.error("Leaderboard error:", error);
+      boardError = friendlyError(error);
+      boardRows = [];
+    } else {
+      boardError = "";
+      boardRows = data || [];
+    }
+
+    renderBoards();
+    syncMe();
+  }
+
+  function scheduleBoardRefresh() {
+    if (activeView !== "leaderboard" && activeView !== "practice") return;
+    clearTimeout(boardTimer);
+    boardTimer = setTimeout(refreshBoard, 900);
+  }
+
+  function startLiveBoard() {
+    /* instant updates when other students score */
+    try {
+      if (sb) {
+        sb.channel("busybrains-leaderboard")
+          .on("postgres_changes", { event: "*", schema: "public", table: "leaderboard" }, scheduleBoardRefresh)
+          .subscribe();
+      }
+    } catch (e) {
+      console.warn("Live updates unavailable:", e);
+    }
+
+    /* safety net: refresh every 25 seconds while the board is on screen */
+    setInterval(() => {
+      if (!document.hidden && (activeView === "leaderboard" || activeView === "practice")) refreshBoard();
+    }, 25000);
+  }
+
+  /* =========================================================
+     PRACTICE: FLASHCARDS
+     ========================================================= */
+
+  const CARDS = [
+    ["What is the SI unit of force?", "The newton (N)"],
+    ["Formula for speed?", "Speed = distance ÷ time"],
+    ["Which organelle is the 'powerhouse' of the cell?", "The mitochondrion"],
+    ["Chemical formula of water?", "H₂O"],
+    ["What does the atomic number tell you?", "The number of protons in the atom"],
+    ["State Ohm's law.", "V = IR (voltage = current × resistance)"],
+    ["What is the pH of a neutral solution?", "7"],
+    ["State Pythagoras' theorem.", "In a right-angled triangle, a² + b² = c², where c is the hypotenuse"],
+    ["What gas do plants take in for photosynthesis?", "Carbon dioxide (CO₂)"],
+    ["What is the formula for density?", "Density = mass ÷ volume"]
+  ];
+
+  let ci = 0;
+  let flipped = false;
+
+  function renderFlash() {
+    const card = $("flashcard");
+    const [front, back] = CARDS[ci];
+
+    card.replaceChildren();
+    card.appendChild(document.createTextNode(flipped ? back : front));
+    card.appendChild(el("small", "", flipped ? "Tap to see the question" : "Tap to reveal answer"));
+
+    $("flashFlip").textContent = flipped ? "Show question" : "Reveal answer";
+    $("flashProgress").textContent = "Card " + (ci + 1) + " of " + CARDS.length;
+  }
+
+  function flipCard() {
+    flipped = !flipped;
+    renderFlash();
+  }
+
+  $("flashcard").addEventListener("click", flipCard);
+  $("flashcard").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      flipCard();
+    }
+  });
+  $("flashFlip").addEventListener("click", flipCard);
+
+  $("flashPrev").addEventListener("click", () => {
+    ci = (ci - 1 + CARDS.length) % CARDS.length;
+    flipped = false;
+    renderFlash();
+  });
+
+  $("flashNext").addEventListener("click", () => {
+    ci = (ci + 1) % CARDS.length;
+    flipped = false;
+    renderFlash();
+  });
+
+  /* =========================================================
+     PRACTICE: FORMULA BANK
+     ========================================================= */
+
+  const FORMULAS = [
+    ["Speed", "speed = distance ÷ time", "Physics"],
+    ["Acceleration", "v = u + at", "Physics"],
+    ["Force", "F = ma", "Physics"],
+    ["Pressure", "P = F ÷ A", "Physics"],
+    ["Work done", "W = F × d", "Physics"],
+    ["Power", "P = W ÷ t", "Physics"],
+    ["Ohm's law", "V = IR", "Physics"],
+    ["Density", "ρ = m ÷ V", "Physics / Chemistry"],
+    ["Number of moles", "n = m ÷ M", "Chemistry"],
+    ["Area of a circle", "A = πr²", "Mathematics"],
+    ["Circumference", "C = 2πr", "Mathematics"],
+    ["Pythagoras", "a² + b² = c²", "Mathematics"],
+    ["Quadratic formula", "x = (−b ± √(b² − 4ac)) ÷ 2a", "Mathematics"],
+    ["Gradient", "m = (y₂ − y₁) ÷ (x₂ − x₁)", "Mathematics"],
+    ["Simple interest", "I = PRT ÷ 100", "Mathematics"]
+  ];
+
+  function renderFormulas(filter) {
+    const grid = $("formulaGrid");
+    const q = (filter || "").trim().toLowerCase();
+
+    const list = FORMULAS.filter((f) => !q || f.join(" ").toLowerCase().includes(q));
+
+    grid.replaceChildren();
+
+    if (!list.length) {
+      const box = el("div", "empty");
+      box.appendChild(el("strong", "", "No match"));
+      box.appendChild(document.createTextNode("Try another word."));
+      grid.appendChild(box);
+      return;
+    }
+
+    list.forEach(([name, formula, topic]) => {
+      const card = el("div", "formula");
+      card.appendChild(el("strong", "", name));
+      card.appendChild(el("code", "", formula));
+      card.appendChild(el("small", "", topic));
+      grid.appendChild(card);
+    });
+  }
+
+  $("formulaSearch").addEventListener("input", (e) => renderFormulas(e.target.value));
+
+  /* =========================================================
+     STUDY PLANNER
+     ========================================================= */
+
+  function todayLocal() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  function renderTasks() {
+    const list = $("taskList");
+    const tasks = readList(KEYS.tasks);
+
+    list.replaceChildren();
+
+    if (!tasks.length) {
+      const box = el("div", "empty");
+      box.appendChild(el("strong", "", "No study tasks yet"));
+      box.appendChild(document.createTextNode("Add your first revision task above."));
+      list.appendChild(box);
+      return;
+    }
+
+    const sorted = tasks.slice().sort((a, b) => {
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      return String(a.date || "9999").localeCompare(String(b.date || "9999"));
+    });
+
+    sorted.forEach((t) => {
+      const row = el("div", "task" + (t.done ? " done" : ""));
+
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = !!t.done;
+      box.dataset.task = t.id;
+      box.setAttribute("aria-label", "Mark task done");
+      row.appendChild(box);
+
+      const main = el("div", "task-main");
+      main.appendChild(el("div", "task-title", t.title));
+
+      const sub = [t.subject, t.date ? formatDate(t.date + "T00:00:00") : "", t.duration]
+        .filter(Boolean)
+        .join(" • ");
+      main.appendChild(el("div", "task-sub", sub));
+      row.appendChild(main);
+
+      const del = el("button", "icon-btn", "✕");
+      del.type = "button";
+      del.dataset.deleteTask = t.id;
+      del.title = "Delete task";
+      del.setAttribute("aria-label", "Delete task");
+      row.appendChild(del);
+
+      list.appendChild(row);
+    });
+  }
+
+  $("taskForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const title = $("taskTitle").value.trim();
+    if (!title) return;
+
+    const tasks = readList(KEYS.tasks);
+    tasks.push({
+      id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
+      title: title,
+      subject: $("taskSubject").value,
+      date: $("taskDate").value,
+      duration: $("taskDuration").value,
+      done: false
+    });
+
+    writeList(KEYS.tasks, tasks);
+    $("taskTitle").value = "";
+
+    updateCounts();
+    renderTasks();
+  });
+
+  $("taskList").addEventListener("change", (e) => {
+    const box = e.target.closest("input[data-task]");
+    if (!box) return;
+
+    const tasks = readList(KEYS.tasks);
+    const t = tasks.find((x) => x.id === box.dataset.task);
+    if (t) t.done = box.checked;
+
+    writeList(KEYS.tasks, tasks);
+    updateCounts();
+    renderTasks();
+  });
+
+  $("taskList").addEventListener("click", (e) => {
+    const del = e.target.closest("[data-delete-task]");
+    if (!del) return;
+
+    writeList(
+      KEYS.tasks,
+      readList(KEYS.tasks).filter((x) => x.id !== del.dataset.deleteTask)
+    );
+
+    updateCounts();
+    renderTasks();
+  });
+
+  $("clearCompleted").addEventListener("click", () => {
+    writeList(KEYS.tasks, readList(KEYS.tasks).filter((x) => !x.done));
+    updateCounts();
+    renderTasks();
+  });
+
+  /* =========================================================
+     LEARN: VIDEOS + EXPLANATION + PICTURES
+     ========================================================= */
+
+  const LEARN_TOPICS = [
+    "Photosynthesis",
+    "Quadratic equations",
+    "Ohm's law",
+    "Acids and bases",
+    "Cell division",
+    "Newton's laws of motion",
+    "Fractions",
+    "Chemical bonding"
+  ];
+  const LEARN_CACHE = "busybrains_learn_cache";
+  const CACHE_MS = 24 * 60 * 60 * 1000;
+
+  let learnToken = 0;
+  let pictures = [];
+
+  function cacheGet(topic) {
+    try {
+      const all = JSON.parse(localStorage.getItem(LEARN_CACHE) || "{}");
+      const hit = all[topic.toLowerCase()];
+      if (hit && Date.now() - hit.t < CACHE_MS) return hit.v;
+    } catch (e) {}
+    return null;
+  }
+
+  function cacheSet(topic, value) {
+    try {
+      const all = JSON.parse(localStorage.getItem(LEARN_CACHE) || "{}");
+      all[topic.toLowerCase()] = { t: Date.now(), v: value };
+      const keys = Object.keys(all);
+      if (keys.length > 30) {
+        keys
+          .sort((a, b) => all[a].t - all[b].t)
+          .slice(0, keys.length - 30)
+          .forEach((k) => delete all[k]);
+      }
+      localStorage.setItem(LEARN_CACHE, JSON.stringify(all));
+    } catch (e) {}
+  }
+
+  function decodeText(html) {
+    const t = document.createElement("textarea");
+    t.innerHTML = html;
+    return t.value;
+  }
+
+  function stripHtml(html) {
+    try {
+      return new DOMParser().parseFromString(html || "", "text/html").body.textContent.trim();
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function stopVideo() {
+    const frame = $("videoFrame");
+    if (frame && frame.getAttribute("src")) frame.removeAttribute("src");
+  }
+
+  /* ---- fetchers ---- */
+
+  async function fetchVideos(topic) {
+    const cached = cacheGet(topic);
+    if (cached) return cached;
+
+    if (!YOUTUBE_API_KEY) throw new Error("no-key");
+
+    const params = new URLSearchParams({
+      part: "snippet",
+      type: "video",
+      maxResults: "8",
+      q: topic + " lesson",
+      safeSearch: "strict",
+      videoEmbeddable: "true",
+      relevanceLanguage: "en",
+      key: YOUTUBE_API_KEY
+    });
+
+    const res = await fetch("https://www.googleapis.com/youtube/v3/search?" + params);
+    const json = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      const reason =
+        json && json.error && json.error.errors && json.error.errors[0]
+          ? json.error.errors[0].reason
+          : "error";
+      throw new Error(reason);
+    }
+
+    const videos = (json.items || [])
+      .filter((i) => i.id && /^[\w-]{11}$/.test(i.id.videoId || ""))
+      .map((i) => ({
+        id: i.id.videoId,
+        title: decodeText(i.snippet.title || "Video"),
+        channel: decodeText(i.snippet.channelTitle || ""),
+        thumb:
+          (i.snippet.thumbnails &&
+            (i.snippet.thumbnails.medium || i.snippet.thumbnails.default || {}).url) ||
+          ""
+      }));
+
+    cacheSet(topic, videos);
+    return videos;
+  }
+
+  async function fetchSummary(topic) {
+    const params = new URLSearchParams({
+      action: "query",
+      generator: "search",
+      gsrsearch: topic,
+      gsrlimit: "1",
+      prop: "extracts|info",
+      exintro: "1",
+      explaintext: "1",
+      exsentences: "5",
+      inprop: "url",
+      redirects: "1",
+      format: "json",
+      origin: "*"
+    });
+
+    const res = await fetch("https://en.wikipedia.org/w/api.php?" + params);
+    if (!res.ok) throw new Error("wiki");
+
+    const json = await res.json();
+    const pages = json.query && json.query.pages ? Object.values(json.query.pages) : [];
+    if (!pages.length) return null;
+
+    pages.sort((a, b) => (a.index || 0) - (b.index || 0));
+    const page = pages[0];
+    if (!page.extract) return null;
+
+    return { title: page.title, text: page.extract.trim(), url: page.fullurl };
+  }
+
+  async function fetchPictures(topic) {
+    const params = new URLSearchParams({
+      action: "query",
+      generator: "search",
+      gsrnamespace: "6",
+      gsrsearch: topic,
+      gsrlimit: "16",
+      prop: "imageinfo",
+      iiprop: "url|mime|extmetadata",
+      iiurlwidth: "480",
+      format: "json",
+      origin: "*"
+    });
+
+    const res = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
+    if (!res.ok) throw new Error("commons");
+
+    const json = await res.json();
+    const pages = json.query && json.query.pages ? Object.values(json.query.pages) : [];
+    pages.sort((a, b) => (a.index || 0) - (b.index || 0));
+
+    const okMime = ["image/jpeg", "image/png", "image/svg+xml", "image/webp", "image/gif"];
+
+    return pages
+      .map((pg) => {
+        const info = pg.imageinfo && pg.imageinfo[0];
+        if (!info || !okMime.includes(info.mime) || !info.thumburl) return null;
+
+        const meta = info.extmetadata || {};
+        return {
+          thumb: info.thumburl,
+          caption: String(pg.title || "").replace(/^File:/, "").replace(/\.[a-z0-9]+$/i, "").replace(/_/g, " "),
+          page: info.descriptionurl || "",
+          artist: stripHtml(meta.Artist && meta.Artist.value) || "Unknown author",
+          licence: stripHtml(meta.LicenseShortName && meta.LicenseShortName.value) || ""
+        };
+      })
+      .filter(Boolean)
+      .slice(0, 12);
+  }
+
+  /* ---- renderers ---- */
+
+  function showStatus(box, text) {
+    box.textContent = text;
+    box.classList.remove("hidden");
+  }
+
+  function playVideo(video, scroll) {
+    $("videoStage").classList.remove("hidden");
+    $("videoFrame").src =
+      "https://www.youtube-nocookie.com/embed/" + video.id + "?rel=0&modestbranding=1";
+    $("videoTitle").textContent = video.title;
+    $("videoLink").href = "https://www.youtube.com/watch?v=" + video.id;
+
+    document.querySelectorAll("#videoGrid .video-card").forEach((c) => {
+      c.classList.toggle("active", c.dataset.video === video.id);
+    });
+
+    if (scroll) $("videoStage").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  let currentVideos = [];
+
+  function renderVideos(videos) {
+    const grid = $("videoGrid");
+    grid.replaceChildren();
+    currentVideos = videos;
+
+    if (!videos.length) {
+      showStatus($("videoStatus"), "No videos found for this topic. Try different words.");
+      return;
+    }
+
+    videos.forEach((v) => {
+      const card = el("button", "video-card");
+      card.type = "button";
+      card.dataset.video = v.id;
+
+      if (/^https:\/\/i\.ytimg\.com\//.test(v.thumb)) {
+        const img = document.createElement("img");
+        img.src = v.thumb;
+        img.alt = "";
+        img.loading = "lazy";
+        card.appendChild(img);
+      }
+
+      card.appendChild(el("span", "vc-title", v.title));
+      card.appendChild(el("span", "vc-channel", v.channel));
+      grid.appendChild(card);
+    });
+
+    playVideo(videos[0], false);
+  }
+
+  function videoErrorText(err) {
+    const msg = err && err.message ? err.message : "";
+    if (msg === "no-key") return "Video search is being set up. Please check back soon. The explanation and pictures below still work.";
+    if (msg === "quotaExceeded" || msg === "dailyLimitExceeded" || msg === "rateLimitExceeded")
+      return "Video search has reached its limit for today. Please try again tomorrow. The explanation and pictures below still work.";
+    return "Videos could not be loaded right now. The explanation and pictures below still work.";
+  }
+
+  function renderSummary(data) {
+    const box = $("learnSummary");
+    box.replaceChildren();
+
+    if (!data) {
+      box.appendChild(el("p", "note", "No quick explanation found for this topic. Try different words."));
+      return;
+    }
+
+    const h = el("h3", "", data.title);
+    h.style.margin = "0 0 8px";
+    box.appendChild(h);
+
+    const p = el("p", "", data.text);
+    p.style.margin = "0 0 10px";
+    box.appendChild(p);
+
+    if (data.url) {
+      const a = el("a", "note", "Read more on Wikipedia ↗");
+      a.href = data.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      box.appendChild(a);
+    }
+  }
+
+  function renderPictures(list) {
+    const grid = $("pictureGrid");
+    grid.replaceChildren();
+    pictures = list;
+
+    if (!list.length) {
+      showStatus($("pictureStatus"), "No pictures found for this topic. Try different words.");
+      return;
+    }
+
+    list.forEach((pic, i) => {
+      const b = el("button", "picture-card");
+      b.type = "button";
+      b.dataset.pic = i;
+      b.setAttribute("aria-label", "View picture: " + pic.caption);
+
+      const img = document.createElement("img");
+      img.src = pic.thumb;
+      img.alt = pic.caption;
+      img.loading = "lazy";
+      b.appendChild(img);
+
+      grid.appendChild(b);
+    });
+  }
+
+  /* ---- main search ---- */
+
+  async function runLearn(raw) {
+    const topic = String(raw || "").trim().slice(0, 80);
+    if (!topic) return;
+
+    const token = ++learnToken;
+    $("learnInput").value = topic;
+
+    $("learnIntro").classList.add("hidden");
+    $("learnResults").classList.remove("hidden");
+
+    stopVideo();
+    $("videoStage").classList.add("hidden");
+    $("videoStatus").classList.add("hidden");
+    $("pictureStatus").classList.add("hidden");
+    $("videoGrid").replaceChildren(el("div", "empty", "Loading videos…"));
+    $("pictureGrid").replaceChildren(el("div", "empty", "Loading pictures…"));
+    $("learnSummary").replaceChildren(el("p", "note", "Loading explanation…"));
+
+    const [v, s, p] = await Promise.allSettled([
+      fetchVideos(topic),
+      fetchSummary(topic),
+      fetchPictures(topic)
+    ]);
+
+    if (token !== learnToken) return;
+
+    $("videoGrid").replaceChildren();
+    $("pictureGrid").replaceChildren();
+
+    if (v.status === "fulfilled") renderVideos(v.value);
+    else {
+      if (!v.reason || v.reason.message !== "no-key") console.error("Video search failed:", v.reason);
+      showStatus($("videoStatus"), videoErrorText(v.reason));
+    }
+
+    if (s.status === "fulfilled") renderSummary(s.value);
+    else {
+      console.error("Explanation failed:", s.reason);
+      renderSummary(null);
+    }
+
+    if (p.status === "fulfilled") renderPictures(p.value);
+    else {
+      console.error("Pictures failed:", p.reason);
+      showStatus($("pictureStatus"), "Pictures could not be loaded right now.");
+    }
+  }
+
+  $("learnForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    runLearn($("learnInput").value);
+  });
+
+  (function buildSuggestions() {
+    const row = $("learnSuggest");
+    LEARN_TOPICS.forEach((t) => {
+      const b = el("button", "chip", t);
+      b.type = "button";
+      b.dataset.topic = t;
+      row.appendChild(b);
+    });
+    row.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (chip) runLearn(chip.dataset.topic);
+    });
+  })();
+
+  $("videoGrid").addEventListener("click", (e) => {
+    const card = e.target.closest(".video-card");
+    if (!card) return;
+    const v = currentVideos.find((x) => x.id === card.dataset.video);
+    if (v) playVideo(v, true);
+  });
+
+  /* ---- picture viewer ---- */
+
+  const lightbox = $("lightbox");
+
+  function closeLightbox() {
+    lightbox.classList.add("hidden");
+    $("lightboxImg").removeAttribute("src");
+  }
+
+  $("pictureGrid").addEventListener("click", (e) => {
+    const card = e.target.closest(".picture-card");
+    if (!card) return;
+
+    const pic = pictures[Number(card.dataset.pic)];
+    if (!pic) return;
+
+    $("lightboxImg").src = pic.thumb;
+    $("lightboxImg").alt = pic.caption;
+    $("lightboxCaption").textContent =
+      pic.caption + " — " + pic.artist + (pic.licence ? " (" + pic.licence + ")" : "");
+
+    const link = $("lightboxLink");
+    if (pic.page) {
+      link.href = pic.page;
+      link.classList.remove("hidden");
+    } else {
+      link.classList.add("hidden");
+    }
+
+    lightbox.classList.remove("hidden");
+  });
+
+  $("lightboxClose").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lightbox.classList.contains("hidden")) closeLightbox();
+  });
+
+  /* =========================================================
+     GHANA GES RESOURCES (curriculumresources.edu.gh)
+     ========================================================= */
+
+  const GES_SITE = "https://curriculumresources.edu.gh";
+  const GES_PER_PAGE = 30;
+  const GES_SUBJECTS = [
+    "Mathematics",
+    "English",
+    "Integrated Science",
+    "Social Studies",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "ICT",
+    "Economics",
+    "Geography",
+    "History"
+  ];
+
+  let gesStarted = false;
+  let gesTerm = "";
+  let gesPage = 1;
+  let gesItems = [];
+  let gesMore = false;
+  let gesBusy = false;
+  let gesToken = 0;
+
+  function gesCleanTitle(raw) {
+    return stripHtml(raw).replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim() || "GES resource";
+  }
+
+  async function fetchGes(term, page) {
+    const params = new URLSearchParams({
+      mime_type: "application/pdf",
+      per_page: String(GES_PER_PAGE),
+      page: String(page),
+      _fields: "id,title,source_url,date"
+    });
+    if (term) params.set("search", term);
+
+    const res = await fetch(GES_SITE + "/wp-json/wp/v2/media?" + params);
+
+    /* WordPress answers 400 when the page number is past the last page */
+    if (res.status === 400 && page > 1) return [];
+    if (!res.ok) throw new Error("ges " + res.status);
+
+    const json = await res.json();
+    if (!Array.isArray(json)) throw new Error("ges format");
+
+    return json
+      .map((i) => ({
+        id: i.id,
+        title: gesCleanTitle(i.title && i.title.rendered),
+        url: String(i.source_url || ""),
+        date: i.date || ""
+      }))
+      .filter((i) => i.url.indexOf(GES_SITE + "/") === 0 && /\.pdf$/i.test(i.url));
+  }
+
+  function gesVisible() {
+    const hide = $("gesHideTeacher").checked;
+    return gesItems.filter((i) => !hide || !/teacher|\btm\b/i.test(i.title));
+  }
+
+  function renderGes() {
+    const box = $("gesResults");
+    const list = gesVisible();
+
+    box.replaceChildren();
+
+    if (!list.length) {
+      const e = el("div", "empty");
+      e.appendChild(el("strong", "", gesBusy ? "Searching…" : "No resources found"));
+      e.appendChild(
+        document.createTextNode(
+          gesBusy ? "Contacting the Ministry of Education website." : "Try another subject or untick “Hide teacher manuals”."
+        )
+      );
+      box.appendChild(e);
+    }
+
+    list.forEach((item) => {
+      const card = el("article", "resource-card");
+      card.appendChild(el("div", "pdf-icon", "PDF"));
+
+      const info = el("div", "resource-info");
+      info.appendChild(el("h3", "resource-title", item.title));
+
+      const meta = el("div", "resource-meta");
+      meta.appendChild(el("span", "subject-text", "Ghana GES"));
+      const d = formatDate(item.date);
+      if (d) {
+        meta.appendChild(el("span", "", "•"));
+        meta.appendChild(el("span", "", d));
+      }
+      info.appendChild(meta);
+      card.appendChild(info);
+
+      const actions = el("div", "resource-actions");
+      const dl = el("button", "btn btn-primary btn-small", "Download");
+      dl.type = "button";
+      dl.dataset.ges = String(item.id);
+      actions.appendChild(dl);
+      card.appendChild(actions);
+
+      box.appendChild(card);
+    });
+
+    $("gesMore").classList.toggle("hidden", !gesMore || gesBusy);
+  }
+
+  async function runGes(term, append) {
+    const token = ++gesToken;
+    const status = $("gesStatus");
+
+    if (!append) {
+      gesTerm = String(term || "").trim().slice(0, 80);
+      gesPage = 1;
+      gesItems = [];
+      gesMore = false;
+      $("gesInput").value = gesTerm;
+      document.querySelectorAll("#gesSubjects .chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.subject.toLowerCase() === gesTerm.toLowerCase());
+      });
+    }
+
+    status.classList.add("hidden");
+    gesBusy = true;
+    renderGes();
+
+    try {
+      const found = await fetchGes(gesTerm, gesPage);
+      if (token !== gesToken) return;
+
+      const seen = new Set(gesItems.map((i) => i.id));
+      found.forEach((i) => {
+        if (!seen.has(i.id)) gesItems.push(i);
+      });
+      gesMore = found.length > 0;
+    } catch (err) {
+      if (token !== gesToken) return;
+      console.error("GES search failed:", err);
+      showStatus(
+        status,
+        "Could not reach the Ministry of Education website right now. Use the links below to browse it directly, or try again later."
+      );
+    }
+
+    gesBusy = false;
+    renderGes();
+  }
+
+  (function buildGesChips() {
+    const row = $("gesSubjects");
+    GES_SUBJECTS.forEach((t) => {
+      const b = el("button", "chip", t);
+      b.type = "button";
+      b.dataset.subject = t;
+      row.appendChild(b);
+    });
+    row.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (chip) runGes(chip.dataset.subject);
+    });
+  })();
+
+  $("gesForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    runGes($("gesInput").value);
+  });
+
+  $("gesHideTeacher").addEventListener("change", renderGes);
+
+  $("gesMore").addEventListener("click", () => {
+    gesPage++;
+    runGes(gesTerm, true);
+  });
+
+  $("gesResults").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-ges]");
+    if (!btn) return;
+
+    const item = gesItems.find((i) => String(i.id) === btn.dataset.ges);
+    if (!item) return;
+
+    returnView = "ges";
+    openDownloadFile({
+      id: "ges-" + item.id,
+      title: item.title,
+      subject: "Ghana GES",
+      type: "Ministry of Education",
+      created_at: item.date,
+      external_url: item.url
+    });
+  });
+
+  /* =========================================================
+     START
+     ========================================================= */
+
+  $("taskDate").value = todayLocal();
+  renderQuizPicker();
+  renderQbPicker();
+  loadPlayer();
+  renderPlayerSlots();
+  renderFlash();
+  renderFormulas("");
+  renderAll();
+  setTimeout(startAds, 600);
+  loadFiles();
+  loadPremium();
+  refreshBoard();
+  startLiveBoard();
+})();
+
+</script>
+</body>
+</html>
