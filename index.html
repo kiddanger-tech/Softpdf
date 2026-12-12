@@ -489,6 +489,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 .rm-box textarea{width:100%;min-height:150px;font:13px/1.4 monospace}
 .rm-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
 .rm-round{border-top:1px dashed #d9d0bd;margin-top:10px;padding-top:8px}
+#loginModal{position:fixed;inset:0;z-index:9998;background:rgba(30,24,12,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#loginModal .lm-box{background:#fffaf0;border-radius:18px;padding:22px;max-width:380px;width:100%;text-align:center}
+#loginModal h3{margin:6px 0}#loginModal p{color:#4a4336;margin:6px 0 14px}
+#loginModal .lm-no{display:block;margin:12px auto 0;background:none;border:0;color:#6b6458;text-decoration:underline;cursor:pointer;font:inherit}
 .tn-pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800;background:var(--sand)}
 .tn-pill.ok{background:#e7f3eb}.tn-pill.bad{background:#fbe9e6}
 .lv-sched{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--sand)}
@@ -731,6 +735,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 </head>
 
 <body>
+<div id="loginModal" class="hidden">
+  <div class="lm-box">
+    <div style="font-size:36px">🔐</div>
+    <h3>Sign in to continue</h3>
+    <p id="lmWhy">Sign in with Google to do this. Browsing stays free for everyone.</p>
+    <button class="gate-google" id="lmGoogle" type="button">Sign in with Google</button>
+    <p class="gate-small">We use your email only for your account and tournament reminders. Under 18? Ask a parent or guardian first.</p>
+    <button class="lm-no" id="lmNo" type="button">Not now</button>
+  </div>
+</div>
 <div id="gateScreen" class="hidden">
   <div class="gate-box">
     <div style="font-size:42px">🧠</div>
@@ -2764,6 +2778,7 @@ Capital of Ghana? = Accra</pre>
   /* ---- opening the download screen ---- */
 
   function openDownloadScreen(id, direct) {
+    if (needLogin("Sign in to open or download this file")) return;
     const file = allFiles.find((f) => String(f.id) === String(id));
 
     if (!file) {
@@ -4415,6 +4430,7 @@ Capital of Ghana? = Accra</pre>
   }
 
   function tnPlay(eventId) {
+    if (needLogin("Sign in to play tournament rounds")) return;
     lv.force = eventId; lv.st = null; lv.idx = -2; lv.mine = null; lv.keepForce = true;
     showView("live");
   }
@@ -4490,6 +4506,7 @@ Capital of Ghana? = Accra</pre>
 
   async function bgOpen() {
     const box = $("bgBody");
+    if (needLogin("Sign in to see your badges")) { box.replaceChildren(loginCard("Sign in with Google to see your badges and certificates.")); return; }
     if (!player) { box.replaceChildren(lvEl("p", "note", "Join the leaderboard with a username first (Leaderboard tab), then enter a tournament.")); return; }
     if (!sb) { box.replaceChildren(lvEl("p", "note", "Badges need the online connection.")); return; }
     const { data, error } = await sb.rpc("my_badges", { p_username: player.name, p_token: player.token });
@@ -4594,6 +4611,38 @@ Capital of Ghana? = Accra</pre>
   });
 
 
+
+  /* ---------- soft gate: browsing is free, actions need a Google login ---------- */
+  const SOFT_GATE = true; /* false = no login needed for actions */
+  let authReady = false;
+
+  function needLogin(why) {
+    if (!SOFT_GATE || !sb || !authReady || authUser) return false;
+    const m = $("loginModal"); if (!m) return false;
+    $("lmWhy").textContent = (why || "Sign in with Google to do this") + ". Browsing stays free for everyone.";
+    m.classList.remove("hidden");
+    return true;
+  }
+  function loginCard(why) {
+    const d = lvEl("div", "rm-box");
+    d.append(lvEl("h3", "", "🔐 Sign in to continue"), lvEl("p", "note", why));
+    const b = lvEl("button", "gate-google", "Sign in with Google"); b.type = "button"; b.onclick = googleSignIn;
+    d.append(b); return d;
+  }
+  const GATE_SUBMIT = [["#qaForm", "Sign in to ask a question"], ["#pdfForm", "Sign in to request a PDF"], [".cm-answer-form", "Sign in to reply"],
+    [".prem-row", "Sign in to unlock Premium"], [".join-form", "Sign in to join the leaderboard"], ["#lvGapForm", "Sign in to play the live quiz"],
+    ["#lvRemindForm", "Sign in to set a reminder"], ["#lvClaimForm", "Sign in to claim your prize"], ["#tnForm", "Sign in to register for tournaments"]];
+  const GATE_CLICK = [["[data-download]", "Sign in to open or download this file"], ["[data-ges]", "Sign in to open or download this file"],
+    ["[data-lvo]", "Sign in to play the live quiz"], ["#rmJoin", "Sign in to join a room"], ["#rmCreate", "Sign in to create a room"]];
+  document.addEventListener("submit", (ev) => {
+    for (const [sel, why] of GATE_SUBMIT) if (ev.target.closest && ev.target.closest(sel) && needLogin(why)) { ev.preventDefault(); ev.stopImmediatePropagation(); return; }
+  }, true);
+  document.addEventListener("click", (ev) => {
+    if (ev.target.id === "lmGoogle") { googleSignIn(); return; }
+    if (ev.target.id === "lmNo") { $("loginModal").classList.add("hidden"); return; }
+    for (const [sel, why] of GATE_CLICK) if (ev.target.closest(sel) && needLogin(why)) { ev.preventDefault(); ev.stopImmediatePropagation(); return; }
+  }, true);
+
   /* ---------- Google login, landing gate and account link ---------- */
   const REQUIRE_LOGIN = false; /* set to true after Google sign-in is switched on in Supabase */
   let authUser = null;
@@ -4609,7 +4658,7 @@ Capital of Ghana? = Accra</pre>
 
   async function googleSignIn() {
     if (!sb) return;
-    const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
+    const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname + location.search } });
     if (error) { const m = $("gateMsg"); if (m) m.textContent = "Google sign-in is not available yet. " + (error.message || ""); }
   }
 
@@ -4634,8 +4683,11 @@ Capital of Ghana? = Accra</pre>
   async function authInit() {
     if (!sb || !sb.auth) return;
     try { const { data } = await sb.auth.getSession(); authUser = data && data.session ? data.session.user : null; } catch (e) {}
+    authReady = true;
     sb.auth.onAuthStateChange((ev, sess) => {
       authUser = sess ? sess.user : null;
+      authReady = true;
+      if (authUser && $("loginModal")) $("loginModal").classList.add("hidden");
       gateRender();
       if (authUser) setTimeout(accountSync, 0);
     });
@@ -4740,6 +4792,7 @@ Capital of Ghana? = Accra</pre>
 
   async function rmOpenCode(code, msgEl) {
     if (!sb) return;
+    if (needLogin("Sign in to join this room")) return;
     const { data, error } = await sb.rpc("room_lookup", { p_code: code });
     if (error || !data) { if (msgEl) msgEl.textContent = "No room with that code."; return; }
     if (data.cancelled) { if (msgEl) msgEl.textContent = "That room was cancelled."; return; }
