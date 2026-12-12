@@ -511,6 +511,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 .cm-wa span{font-size:13px;color:var(--muted)}
 .cm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
 .cm-tabs button{padding:9px 14px;border:1px solid var(--border);border-radius:99px;background:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.chat-rooms{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chat-rooms button{padding:6px 12px;border:1px solid var(--border);border-radius:99px;background:#fff;font-size:13px;cursor:pointer}
+.chat-rooms button.active{background:var(--clay);color:#fff;border-color:var(--clay)}
+#chatList{height:360px;overflow-y:auto;background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.chat-m{max-width:86%;padding:7px 11px;border-radius:12px;background:#f3ecdc;align-self:flex-start;font-size:14px;overflow-wrap:anywhere}
+.chat-m.me{align-self:flex-end;background:#e6f0d9}.chat-m b{font-size:12px;display:block;color:#6b6458}
+.chat-m .rep{background:none;border:0;color:#a09886;font-size:11px;cursor:pointer;padding:0;margin-left:8px}
+#chatForm{display:flex;gap:8px;margin-top:8px}#chatForm input{flex:1;padding:11px;border:1px solid var(--border);border-radius:10px;font:inherit}
 .cm-tabs button.active{background:var(--clay);border-color:var(--clay);color:#fff}
 .cm-card{margin-bottom:10px}
 .cm-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
@@ -1095,6 +1103,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
     <div class="cm-tabs" role="tablist">
       <button type="button" class="active" data-cm="qa">💬 Ask &amp; Answer</button>
       <button type="button" data-cm="pdf">📤 Share a PDF</button>
+      <button type="button" data-cm="chat">🗨️ Live chat</button>
       <button type="button" data-cm="contact">✉️ Contact us</button>
     </div>
 
@@ -1134,6 +1143,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
     </div>
 
     <!-- Contact -->
+    <!-- Live chat -->
+    <div id="cmPanel-chat" class="hidden">
+      <div class="panel">
+        <h3 style="margin:0 0 4px">🗨️ Live chat</h3>
+        <p class="note">Chat with other students in public rooms. No private messages. Links, emails and phone numbers are blocked. Be kind. Tap "report" on anything wrong.</p>
+        <div class="chat-rooms" id="chatRooms"></div>
+        <div id="chatList" aria-live="polite"></div>
+        <form id="chatForm" autocomplete="off"><input id="chatInput" maxlength="300" placeholder="Type a message…"><button class="btn btn-primary" type="submit">Send</button></form>
+        <p id="chatMsg" class="cm-msg" role="status"></p>
+      </div>
+    </div>
+
     <div id="cmPanel-contact" class="hidden">
       <form id="contactForm" class="panel" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="contact">
@@ -2101,7 +2122,8 @@ Capital of Ghana? = Accra</pre>
   }
 
   function cmTab(name) {
-    ["qa", "pdf", "contact"].forEach((k) => $("cmPanel-" + k).classList.toggle("hidden", k !== name));
+    ["qa", "pdf", "chat", "contact"].forEach((k) => $("cmPanel-" + k).classList.toggle("hidden", k !== name));
+    if (name === "chat") chatStart(); else chatStop();
     document.querySelectorAll(".cm-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.cm === name));
   }
 
@@ -2113,8 +2135,74 @@ Capital of Ghana? = Accra</pre>
     m.className = "cm-msg" + (kind ? " " + kind : "");
   }
 
+
+  /* ---------- live chat (public rooms, polling every 3 seconds) ---------- */
+  const CHAT_ROOMS = [["general", "General"], ["maths", "Maths"], ["science", "Science"], ["gk", "General Knowledge"], ["literature", "Literature"], ["stem", "STEM"], ["help", "Homework help"]];
+  const chat = { room: "general", last: 0, timer: null, busy: false };
+
+  function chatRoomsRender() {
+    const box = $("chatRooms"); if (!box || box.children.length) return;
+    CHAT_ROOMS.forEach(([k, label]) => {
+      const b = el("button", k === chat.room ? "active" : "", label); b.type = "button"; b.dataset.room = k;
+      b.addEventListener("click", () => {
+        chat.room = k; chat.last = 0; $("chatList").replaceChildren();
+        box.querySelectorAll("button").forEach((x) => x.classList.toggle("active", x.dataset.room === k));
+        chatPoll();
+      });
+      box.append(b);
+    });
+  }
+  function chatStart() { chatRoomsRender(); chatStop(); chatPoll(); chat.timer = setInterval(chatPoll, 3000); }
+  function chatStop() { if (chat.timer) { clearInterval(chat.timer); chat.timer = null; } }
+
+  async function chatPoll() {
+    if (!sb || chat.busy || document.hidden) return;
+    chat.busy = true;
+    const room = chat.room;
+    try {
+      const { data, error } = await sb.rpc("chat_fetch", { p_room: room, p_after: chat.last });
+      if (room !== chat.room) return;
+      const list = $("chatList");
+      if (error) { if (!list.children.length) list.replaceChildren(el("p", "note", "Chat is not set up yet.")); return; }
+      if (!data.length) { if (!list.children.length) list.replaceChildren(el("p", "note", "No messages yet. Say hello!")); return; }
+      if (chat.last === 0) list.replaceChildren();
+      const near = list.scrollHeight - list.scrollTop - list.clientHeight < 80 || chat.last === 0;
+      data.forEach((m) => {
+        chat.last = Math.max(chat.last, m.id);
+        const mine = player && player.name.toLowerCase() === String(m.name).toLowerCase();
+        const d = el("div", "chat-m" + (mine ? " me" : ""));
+        d.append(el("b", "", m.name), document.createTextNode(m.body));
+        if (!mine) { const r = el("button", "rep", "report"); r.type = "button"; r.dataset.chatrep = m.id; d.append(r); }
+        list.append(d);
+      });
+      while (list.children.length > 120) list.removeChild(list.firstChild);
+      if (near) list.scrollTop = list.scrollHeight;
+    } finally { chat.busy = false; }
+  }
+
+  document.addEventListener("submit", async (e) => {
+    if (e.target.id !== "chatForm") return;
+    e.preventDefault();
+    const inp = $("chatInput"), text = inp.value.trim();
+    if (!text) return;
+    if (!player) { cmSay("chatMsg", "Join the leaderboard with a username first (the box at the top).", "err"); return; }
+    inp.value = ""; cmSay("chatMsg", "");
+    const { error } = await sb.rpc("chat_send", { p_username: player.name, p_token: player.token, p_room: chat.room, p_body: text });
+    if (error) { inp.value = text; cmSay("chatMsg", cmError(error), "err"); return; }
+    chatPoll();
+  });
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-chatrep]");
+    if (!b || !player) return;
+    b.textContent = "reported"; b.disabled = true;
+    await sb.rpc("chat_report", { p_username: player.name, p_token: player.token, p_id: +b.dataset.chatrep });
+  });
+
   function cmError(err) {
     const m = err && err.message ? err.message : "";
+    if (m.includes("muted")) return "You are paused from chat for now. Please try again later.";
+    if (m.includes("duplicate")) return "You just sent that message.";
+    if (m.includes("bad_room")) return "That room is not available.";
     if (m.includes("invalid_player")) return "Your leaderboard login is not valid any more. Please join again above.";
     if (m.includes("invalid_body")) return "Please write between 5 and 600 characters.";
     if (m.includes("no_links")) return "For safety, links, email addresses and phone numbers are not allowed.";
@@ -2593,7 +2681,7 @@ Capital of Ghana? = Accra</pre>
 
     renderAll();
     if (name === "leaderboard" || name === "practice") refreshBoard();
-    if (name === "community") { cmInit(); loadQa(); }
+    if (name === "community") { cmInit(); loadQa(); } else chatStop();
     if (name === "live") { if (!lv.keepForce) tnClearForce(); lv.keepForce = false; liveOpen(); }
     if (name === "tournaments") tnOpen();
     if (name === "badges") bgOpen();
@@ -4631,9 +4719,9 @@ Capital of Ghana? = Accra</pre>
   }
   const GATE_SUBMIT = [["#qaForm", "Sign in to ask a question"], ["#pdfForm", "Sign in to request a PDF"], [".cm-answer-form", "Sign in to reply"],
     [".prem-row", "Sign in to unlock Premium"], [".join-form", "Sign in to join the leaderboard"], ["#lvGapForm", "Sign in to play the live quiz"],
-    ["#lvRemindForm", "Sign in to set a reminder"], ["#lvClaimForm", "Sign in to claim your prize"], ["#tnForm", "Sign in to register for tournaments"]];
+    ["#lvRemindForm", "Sign in to set a reminder"], ["#lvClaimForm", "Sign in to claim your prize"], ["#tnForm", "Sign in to register for tournaments"], ["#chatForm", "Sign in to chat"]];
   const GATE_CLICK = [["[data-download]", "Sign in to open or download this file"], ["[data-ges]", "Sign in to open or download this file"],
-    ["[data-lvo]", "Sign in to play the live quiz"], ["#rmJoin", "Sign in to join a room"], ["#rmCreate", "Sign in to create a room"]];
+    ["[data-lvo]", "Sign in to play the live quiz"], ["[data-chatrep]", "Sign in to report a message"], ["#rmJoin", "Sign in to join a room"], ["#rmCreate", "Sign in to create a room"]];
   document.addEventListener("submit", (ev) => {
     for (const [sel, why] of GATE_SUBMIT) if (ev.target.closest && ev.target.closest(sel) && needLogin(why)) { ev.preventDefault(); ev.stopImmediatePropagation(); return; }
   }, true);
