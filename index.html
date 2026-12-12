@@ -735,6 +735,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 .reader-bar strong{flex:1;min-width:160px;font-size:14px;overflow-wrap:anywhere}
 .reader-actions{display:flex;gap:6px;flex-wrap:wrap}
 .pdf-pages{display:grid;gap:10px;margin-top:8px}
+.pdf-page{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.off-badge{display:inline-block;background:#e6f0d9;color:#35561b;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:800;margin-left:6px}
 .pdf-page{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden;min-height:120px}
 .pdf-page canvas{display:block;width:100%;height:auto}
 .pdf-frame{width:100%;height:80vh;border:1px solid var(--border);border-radius:6px;background:#fff}
@@ -1304,14 +1306,16 @@ Capital of Ghana? = Accra</pre>
   <!-- DOWNLOADS -->
   <section id="view-downloads" class="page-view hidden">
     <div class="section-head">
-      <div><h2>My Downloads</h2><p>PDFs you have opened on this browser. Tap Open to read them again.</p></div>
+      <div><h2>My Downloads</h2><p>PDFs you downloaded inside Busy Brains. They open without internet, like downloads in YouTube.</p></div>
     </div>
+    <div id="offlineBox"></div>
+    <h3 style="margin:18px 0 6px">History</h3>
     <div id="downloadsResults" class="resource-list"></div>
     <div class="storage-bar">
       <div><strong>Download history</strong><div id="storageText" class="note">0 resources</div></div>
       <button id="clearDownloads" class="btn btn-outline btn-small">Clear history</button>
     </div>
-    <p class="note">This is a local history, not cloud storage. Clearing it will not delete files already downloaded to your device.</p>
+    <p class="note">Downloaded PDFs are kept inside Busy Brains on this device only and cannot be saved out as files. Clearing your browser data removes them. The history list is just a record of what you opened.</p>
   </section>
 </main>
 
@@ -1356,7 +1360,7 @@ Capital of Ghana? = Accra</pre>
     <div class="reader-bar">
       <strong id="readerTitle"></strong>
       <div class="reader-actions">
-        <button id="pdfSave" class="btn btn-primary btn-small hidden" type="button">⬇ Save to my device</button>
+        <button id="pdfSave" class="btn btn-primary btn-small hidden" type="button">⬇ Download for offline</button>
         <button id="readerClose" class="btn btn-outline btn-small" type="button">✕ Close PDF</button>
       </div>
     </div>
@@ -1784,7 +1788,8 @@ Capital of Ghana? = Accra</pre>
     const files = downloadedFiles();
     const ext = extDownloads();
 
-    fillList(box, files, "No downloads yet", "PDFs you open will be saved here.", "open");
+    renderOffline();
+    fillList(box, files, "No history yet", "PDFs you open will be listed here.", "open");
 
     if (ext.length) {
       if (!files.length) box.replaceChildren();
@@ -2863,6 +2868,72 @@ Capital of Ghana? = Accra</pre>
     return card;
   }
 
+
+  /* =========================================================
+     OFFLINE DOWNLOADS (kept inside the app, like YouTube downloads)
+     ========================================================= */
+  function offDb() {
+    return new Promise((ok, bad) => {
+      if (!window.indexedDB) return bad(new Error("no idb"));
+      const r = indexedDB.open("bb-offline", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("pdfs", { keyPath: "id" });
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => bad(r.error);
+    });
+  }
+  async function offTx(mode, fn) {
+    const db = await offDb();
+    return new Promise((ok, bad) => {
+      const tx = db.transaction("pdfs", mode), st = tx.objectStore("pdfs");
+      const req = fn(st);
+      tx.oncomplete = () => { db.close(); ok(req && req.result); };
+      tx.onerror = tx.onabort = () => { db.close(); bad(tx.error || new Error("store failed")); };
+    });
+  }
+  const offKey = (f) => String(f.external_url ? "x:" + f.id : f.id);
+  const offGet = (f) => offTx("readonly", (st) => st.get(offKey(f))).catch(() => null);
+  const offAll = () => offTx("readonly", (st) => st.getAll()).catch(() => []);
+  const offDel = (id) => offTx("readwrite", (st) => st.delete(id));
+  async function offSave(file, blob) {
+    const rec = { id: offKey(file), fid: file.id, title: file.title || "PDF", subject: file.subject || "", type: file.type || "",
+      created_at: file.created_at || "", external_url: file.external_url || "", premium: !!file.premium, size: blob.size, savedAt: Date.now(), blob: blob };
+    await offTx("readwrite", (st) => st.put(rec));
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  }
+
+  async function renderOffline() {
+    const box = $("offlineBox"); if (!box) return;
+    const items = (await offAll()).sort((a, b) => b.savedAt - a.savedAt);
+    const total = items.reduce((n, x) => n + (x.size || 0), 0);
+    const head = el("div", "storage-bar");
+    const left = el("div"); left.append(el("strong", "", "Available offline"), el("div", "note", items.length + (items.length === 1 ? " PDF" : " PDFs") + " · " + fmtMB(total) + " used"));
+    head.append(left);
+    const out = [head];
+    if (!items.length) out.push(el("p", "note", "Nothing downloaded yet. Open a PDF and tap “Download for offline”."));
+    items.forEach((it) => {
+      const card = el("article", "resource-card downloaded");
+      card.appendChild(el("div", "pdf-icon", "PDF"));
+      const info = el("div", "resource-info");
+      const h = el("h3", "resource-title", it.title); h.append(el("span", "off-badge", "✓ Offline"));
+      info.append(h, el("div", "resource-meta", [it.subject, fmtMB(it.size)].filter(Boolean).join(" • ")));
+      card.append(info);
+      const act = el("div", "resource-actions");
+      const open = el("button", "btn btn-primary btn-small", "Open"); open.type = "button"; open.dataset.offopen = it.id;
+      const del = el("button", "btn btn-outline btn-small", "Remove"); del.type = "button"; del.dataset.offdel = it.id;
+      act.append(open, del); card.append(act); out.push(card);
+    });
+    box.replaceChildren(...out);
+  }
+
+  document.addEventListener("click", async (e) => {
+    const o = e.target.closest("[data-offopen]"), d = e.target.closest("[data-offdel]");
+    if (o) {
+      const rec = (await offAll()).find((x) => x.id === o.dataset.offopen);
+      if (rec) openDownloadFile({ id: rec.fid, title: rec.title, subject: rec.subject, type: rec.type, created_at: rec.created_at, external_url: rec.external_url, premium: rec.premium }, true);
+    }
+    if (d && confirm("Remove this PDF from your offline downloads?")) { await offDel(d.dataset.offdel); renderOffline(); }
+  });
+
   /* ---- opening the download screen ---- */
 
   function openDownloadScreen(id, direct) {
@@ -3049,25 +3120,39 @@ Capital of Ghana? = Accra</pre>
 
   /* ---- the PDF reader (PDF.js, loaded only when first needed) ---- */
 
+  async function libBlobUrl(name) {
+    const url = PDFJS_BASE + name;
+    let res = null;
+    try {
+      const c = await caches.open("bb-libs");
+      res = await c.match(url);
+      if (!res) {
+        const r = await fetch(url, { mode: "cors" });
+        if (!r.ok) throw new Error("lib");
+        await c.put(url, r.clone());
+        res = r;
+      }
+    } catch (e) {
+      res = await fetch(url, { mode: "cors" });
+    }
+    return URL.createObjectURL(new Blob([await res.arrayBuffer()], { type: "text/javascript" }));
+  }
+
   function loadPdfJs() {
     if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
-
     if (!pdfjsPromise) {
-      pdfjsPromise = new Promise((resolve, reject) => {
-        const s = document.createElement("script");
-        s.src = PDFJS_BASE + "pdf.min.js";
-        s.onload = () => {
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + "pdf.worker.min.js";
-          resolve(window.pdfjsLib);
-        };
-        s.onerror = () => {
-          pdfjsPromise = null;
-          reject(new Error("The PDF reader could not be loaded."));
-        };
-        document.head.appendChild(s);
-      });
+      pdfjsPromise = (async () => {
+        const urls = await Promise.all([libBlobUrl("pdf.min.js"), libBlobUrl("pdf.worker.min.js")]);
+        await new Promise((ok, bad) => {
+          const sc = document.createElement("script");
+          sc.src = urls[0]; sc.onload = ok;
+          sc.onerror = () => bad(new Error("The PDF reader could not be loaded."));
+          document.head.appendChild(sc);
+        });
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = urls[1];
+        return window.pdfjsLib;
+      })().catch((e) => { console.warn("pdfjs load:", e && e.message); pdfjsPromise = null; throw new Error("The PDF reader could not be loaded. Connect to the internet once to set it up."); });
     }
-
     return pdfjsPromise;
   }
 
@@ -3203,7 +3288,9 @@ Capital of Ghana? = Accra</pre>
       let blob = null;
 
       try {
-        blob = await getPdfBlob(file, controller.signal, (got, total) => {
+        const stored = await offGet(file);
+        if (stored && stored.blob) { blob = stored.blob; readerStatus.textContent = "Opening your offline copy…"; }
+        else blob = await getPdfBlob(file, controller.signal, (got, total) => {
           if (token !== pdfToken) return;
           readerStatus.textContent =
             "Loading… " + fmtMB(got) + (total ? " of " + fmtMB(total) : "");
@@ -3234,14 +3321,8 @@ Capital of Ghana? = Accra</pre>
         doc = await lib.getDocument({ data: buffer }).promise;
       } catch (err) {
         if (token !== pdfToken) return;
-        console.warn("PDF reader unavailable, using the browser viewer:", err);
-
-        pdfFrameUrl = URL.createObjectURL(blob);
-        showFrame(pdfFrameUrl, "Shown in your browser's viewer. Saved to My Downloads.");
-        pdfSave.classList.remove("hidden");
-        recordOpened(file);
-        downloadStatus.textContent = "Opened below and saved to My Downloads.";
-        return;
+        console.warn("PDF reader unavailable:", err);
+        throw err;
       }
 
       if (token !== pdfToken) {
@@ -3254,11 +3335,12 @@ Capital of Ghana? = Accra</pre>
       if (token !== pdfToken) return;
 
       readerStatus.textContent =
-        doc.numPages + (doc.numPages === 1 ? " page" : " pages") + " · Saved to My Downloads";
+        doc.numPages + (doc.numPages === 1 ? " page" : " pages") + " · Tap Download to keep it offline";
       pdfSave.classList.remove("hidden");
+      pdfSaveState();
 
       recordOpened(file);
-      downloadStatus.textContent = "Opened below and saved to My Downloads.";
+      downloadStatus.textContent = "Opened below. Tap Download for offline to keep it in My Downloads.";
     } catch (err) {
       if (token !== pdfToken) return;
 
@@ -3302,21 +3384,28 @@ Capital of Ghana? = Accra</pre>
 
   downloadNowButton.addEventListener("click", openPdf);
 
-  /* save a copy to the phone/computer (no new tab: it is a download of the file already loaded) */
-  pdfSave.addEventListener("click", () => {
+  /* download inside the app (IndexedDB), not as a file on the device */
+  async function pdfSaveState() {
+    if (!currentFile) return;
+    const have = await offGet(currentFile);
+    pdfSave.textContent = have ? "✓ Downloaded (offline)" : "⬇ Download for offline";
+    pdfSave.disabled = !!have;
+  }
+  pdfSave.addEventListener("click", async () => {
     if (!pdfBlob || !currentFile) return;
-
-    const url = URL.createObjectURL(pdfBlob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = safeFileName(currentFile.title || "Busy-Brains-PDF") + ".pdf";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-
-    downloadStatus.textContent = "Saved to your device.";
+    pdfSave.disabled = true; pdfSave.textContent = "Saving…";
+    try {
+      await offSave(currentFile, pdfBlob);
+      loadPdfJs().catch(() => {});
+      downloadStatus.textContent = "Downloaded. Find it in My Downloads. It works without internet.";
+      renderOffline();
+    } catch (e) {
+      pdfSave.disabled = false; pdfSave.textContent = "⬇ Download for offline";
+      downloadStatus.textContent = "Could not save it on this device (storage may be full or blocked).";
+    }
+    pdfSaveState();
   });
+  pdfPagesBox.addEventListener("contextmenu", (e) => e.preventDefault());
 
   $("readerClose").addEventListener("click", () => {
     closeReader();
@@ -4705,7 +4794,7 @@ Capital of Ghana? = Accra</pre>
   let authReady = false;
 
   function needLogin(why) {
-    if (!SOFT_GATE || !sb || !authReady || authUser) return false;
+    if (!SOFT_GATE || !sb || !authReady || authUser || !navigator.onLine) return false;
     const m = $("loginModal"); if (!m) return false;
     $("lmWhy").textContent = (why || "Sign in with Google to do this") + ". Browsing stays free for everyone.";
     m.classList.remove("hidden");
@@ -5934,6 +6023,9 @@ Capital of Ghana? = Accra</pre>
   renderQbPicker();
   loadPlayer();
   authInit();
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+  }
   try {
     const rc = new URLSearchParams(location.search).get("room");
     if (rc) setTimeout(() => rmOpenCode(rc, null), 800);
